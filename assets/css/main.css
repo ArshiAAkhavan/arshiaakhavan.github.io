@@ -239,6 +239,7 @@ html.js .cards:not(.show-all):not(.is-filtered) .is-extra { display: none; }
 .card { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; min-width: 0; --fold-bg: var(--surface); --fold-h: 8em; }
 .card-pic { aspect-ratio: 16 / 9; background: var(--accent-soft); border-bottom: 1px solid var(--line); display: grid; place-items: center; max-width: 100%; }
 .card-pic svg, .card-pic img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.card-pic img.fit-contain { height: auto; aspect-ratio: 16 / 9; object-fit: contain; padding: 8px; }
 .card-body { padding: 14px 16px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .card-title { font-family: var(--f-head); font-size: 17.5px; line-height: 1.3; margin: 0; font-weight: 700; }
 .card-title a { color: var(--text); }
@@ -250,6 +251,13 @@ html.js .cards:not(.show-all):not(.is-filtered) .is-extra { display: none; }
 .card-links a { display: inline-flex; align-items: center; gap: 6px; }
 .more-btn { justify-self: start; background: none; border: 1px dashed var(--accent-line); color: var(--accent); border-radius: 8px; padding: 6px 14px; cursor: pointer; font-size: 14.5px; }
 .more-btn:hover { border-style: solid; }
+
+/* Cross-links between a paper and its project card land below the sticky top bar and flash briefly. */
+.pub, .card { scroll-margin-top: calc(var(--topbar-h) + 24px); }
+@keyframes target-flash { from { background-color: color-mix(in srgb, var(--accent) 18%, var(--surface)); } }
+.pub:target { animation: target-flash 2.4s ease-out; border-radius: var(--radius); }
+.card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.card:target .card-body { animation: target-flash 2.4s ease-out; }
 
 /* Diagrams inside project cards (inline SVG, themed here) */
 .card-pic .box { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }

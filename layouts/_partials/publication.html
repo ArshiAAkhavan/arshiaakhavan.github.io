@@ -25,6 +25,12 @@
       {{- with index $p.Params (printf "url_%s" $kind) }}<a class="pill" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "link" }}{{ title $kind }}</a>{{ end }}
     {{- end }}
     {{- with $p.Params.links }}{{ range . }}<a class="pill" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" (.icon | default "link") }}{{ .name }}</a>{{ end }}{{ end }}
+    {{- /* `projects` names folders in content/project; each links to that project's card on the homepage. */}}
+    {{- $projects := $p.Params.projects | default slice }}
+    {{- range $projects }}
+      {{- with site.GetPage (printf "/project/%s" .) }}<a class="pill" href="{{ "/" | relURL }}#project-{{ .File.ContentBaseName | urlize }}">{{ partial "icon.html" "diagram-project" }}{{ if gt (len $projects) 1 }}{{ .Title }}{{ else }}Project{{ end }}</a>
+      {{- else }}{{ warnf "%s: projects lists %q, but content/project/%s does not exist" $p.File.Path . . }}{{ end }}
+    {{- end }}
     <button class="pill js-only" type="button" data-toggle="bib-{{ $id }}" aria-expanded="false" aria-controls="bib-{{ $id }}">{{ partial "icon.html" "quote-right" }}BibTeX</button>
     {{- with $p.Params.abstract }}<button class="pill js-only" type="button" data-toggle="abs-{{ $id }}" aria-expanded="false" aria-controls="abs-{{ $id }}">{{ partial "icon.html" "book-open" }}Abstract</button>{{ end }}
   </div>

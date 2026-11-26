@@ -6,6 +6,12 @@ title: ArshiA Akhavan
 first_name: Arshia
 last_name: Akhavan
 
+# Which rows of avatar.jpg the profile photo keeps, in pixels from the top
+# (the head with a little room above the hair, cut at the waist).
+avatar_crop:
+  top: 150
+  bottom: 1100
+
 # Is this the primary user of the site?
 superuser: true
 

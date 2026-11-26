@@ -90,16 +90,33 @@
       initFolds();
     };
     filterBtns.forEach((b) => b.addEventListener("click", () => applyFilter(b.dataset.filter)));
+    const total = showAll ? showAll.textContent : "";
+    const setShowAll = (open) => {
+      grid.classList.toggle("show-all", open);
+      if (!showAll) return;
+      showAll.setAttribute("aria-expanded", String(open));
+      showAll.textContent = open ? "Show fewer projects" : total;
+    };
     if (showAll) {
-      const total = showAll.textContent;
       showAll.addEventListener("click", () => {
-        const open = grid.classList.toggle("show-all");
-        showAll.setAttribute("aria-expanded", String(open));
-        showAll.textContent = open ? "Show fewer projects" : total;
+        const open = !grid.classList.contains("show-all");
+        setShowAll(open);
         if (!open) grid.closest("section").scrollIntoView({ block: "start" });
         initFolds();
       });
     }
+    // A link to #project-… (e.g. from a paper) may point at a card that is filtered out or behind "show all".
+    const revealTarget = () => {
+      let card = null;
+      try { card = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+      if (!card || !grid.contains(card) || card.offsetParent !== null) return;
+      if (card.hidden) applyFilter("*");
+      if (card.classList.contains("is-extra")) setShowAll(true);
+      initFolds();
+      card.scrollIntoView({ block: "start" });
+    };
+    window.addEventListener("hashchange", revealTarget);
+    revealTarget();
   }
 
   /* ---------- Toggles (abstract, BibTeX) ---------- */

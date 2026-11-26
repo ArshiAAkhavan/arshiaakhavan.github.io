@@ -1,16 +1,26 @@
 {{- /* Context: dict "p" (project page) "labels" (lowercase tag -> label). */ -}}
 {{- $p := .p -}}
 {{- $labels := .labels -}}
+{{- $name := $p.File.ContentBaseName -}}
 {{- $link := $p.Params.external_link -}}
 {{- if not $link }}{{ with $p.Params.links }}{{ $link = (index . 0).url }}{{ end }}{{ end -}}
 {{- $tags := slice -}}
 {{- range $p.Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end -}}
-<article class="card{{ if not $p.Params.featured }} is-extra{{ end }}" data-tags="{{ delimit $tags " " }}">
+{{- /* Publications whose `projects` list names this project. */ -}}
+{{- $papers := where (site.GetPage "/publication").Pages "Params.projects" "intersect" (slice $name) -}}
+<article class="card{{ if not $p.Params.featured }} is-extra{{ end }}" id="project-{{ $name | urlize }}" data-tags="{{ delimit $tags " " }}">
   <div class="card-pic">
     {{- with $p.Resources.GetMatch "featured.svg" }}{{ .Content | safeHTML }}
     {{- else }}{{ with $p.Resources.GetMatch "featured.*" }}
+      {{- $opts := $p.Params.image | default dict }}
+      {{- $alt := $opts.alt | default "" }}
+      {{- if eq $opts.fit "contain" }}
+      {{- $img := .Fit "640x360 webp q80" }}
+      <img class="fit-contain" src="{{ $img.RelPermalink }}" width="{{ div $img.Width 2 }}" height="{{ div $img.Height 2 }}" alt="{{ $alt }}" loading="lazy">
+      {{- else }}
       {{- $img := .Fill "640x360 smart webp q80" }}
-      <img src="{{ $img.RelPermalink }}" width="320" height="180" alt="" loading="lazy">
+      <img src="{{ $img.RelPermalink }}" width="320" height="180" alt="{{ $alt }}" loading="lazy">
+      {{- end }}
     {{- end }}{{ end }}
   </div>
   <div class="card-body">
@@ -25,9 +35,10 @@
     {{- with $tags }}
     <ul class="chips chips-sm">{{ range . }}<li class="chip label">{{ index $labels . | default . }}</li>{{ end }}</ul>
     {{- end }}
-    {{- with $p.Params.links }}
+    {{- if or $p.Params.links $papers }}
     <div class="card-links label">
-      {{- range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" (.icon | default "link") }}{{ .name }}</a>{{ end }}
+      {{- range $papers }}<a href="{{ "/" | relURL }}#pub-{{ .File.ContentBaseName | urlize }}">{{ partial "icon.html" "file-pdf" }}Paper</a>{{ end }}
+      {{- range $p.Params.links }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" (.icon | default "link") }}{{ .name }}</a>{{ end }}
     </div>
     {{- end }}
   </div>

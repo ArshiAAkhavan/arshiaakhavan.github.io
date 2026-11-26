@@ -45,6 +45,8 @@ content:
       tag: Concurrency
     - name: Health
       tag: Health
+    - name: Robotics
+      tag: Robotics
 
 design:
   # Choose how many columns the section has. Valid values: '1' or '2'.

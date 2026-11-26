@@ -2,7 +2,16 @@
 <aside class="profile" aria-label="Profile">
   <div class="profile-in">
     {{- with .Resources.GetMatch "avatar*" }}
-      {{- $img := .Fill "440x440 smart webp q82" }}
+      {{- $src := . }}
+      {{- $anchor := "smart" }}
+      {{- /* avatar_crop keeps rows top..bottom of the photo, centered horizontally, before resizing. */}}
+      {{- with $.Params.avatar_crop }}
+        {{- $h := sub .bottom .top }}
+        {{- $src = $src.Crop (printf "%dx%d Top" $src.Width .bottom) }}
+        {{- $src = $src.Crop (printf "%dx%d Bottom" (cond (lt $src.Width $h) $src.Width $h) $h) }}
+        {{- $anchor = "Top" }}
+      {{- end }}
+      {{- $img := $src.Fill (printf "440x440 %s webp q82" $anchor) }}
       <img class="avatar" src="{{ $img.RelPermalink }}" width="220" height="220" alt="Photo of {{ $.Title }}">
     {{- end }}
     <div class="profile-id">
