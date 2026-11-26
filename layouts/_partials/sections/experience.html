@@ -1,11 +1,18 @@
 {{- $b := .block -}}
 {{- $fmt := $b.Params.date_format | default "Jan 2006" -}}
+{{- /* Optional section params:
+     collapse_descriptions: true  → descriptions start fully hidden behind "View more".
+     show_first: N                → only the first N entries show; a button reveals the rest. */ -}}
+{{- $collapse := $b.Params.collapse_descriptions -}}
+{{- $limit := int ($b.Params.show_first | default 0) -}}
+{{- $items := $b.Params.experience -}}
+{{- $listId := printf "%s-list" .id -}}
 <section id="{{ .id }}" class="sec">
   {{ partial "section-head.html" (dict "id" .id "title" $b.Title) }}
   {{- with $b.Content }}<div class="prose">{{ . }}</div>{{ end }}
-  <ol class="exp-list">
-    {{- range $b.Params.experience }}
-    <li class="exp">
+  <ol class="exp-list" id="{{ $listId }}">
+    {{- range $i, $e := $items }}
+    <li class="exp{{ if and $limit (ge $i $limit) }} is-extra{{ end }}">
       <div class="exp-logo" aria-hidden="true">
         {{- $logo := "" }}
         {{- with .company_logo }}{{ $logo = resources.Get (printf "media/icons/brands/%s.svg" .) }}{{ end }}
@@ -28,9 +35,21 @@
           {{- end }}
           {{- with .location }}<span class="dot" aria-hidden="true">·</span>{{ . }}{{ end -}}
         </p>
-        {{- with .description }}<div class="exp-desc prose" data-fold>{{ . | markdownify }}</div>{{ end }}
+        {{- with .description }}
+          {{- if $collapse }}
+        <details class="exp-more">
+          <summary class="fold-btn"><span class="when-closed">View more ↓</span><span class="when-open">View less ↑</span></summary>
+          <div class="exp-desc prose">{{ . | markdownify }}</div>
+        </details>
+          {{- else }}
+        <div class="exp-desc prose" data-fold>{{ . | markdownify }}</div>
+          {{- end }}
+        {{- end }}
       </div>
     </li>
     {{- end }}
   </ol>
+  {{- if and $limit (gt (len $items) $limit) }}
+  <button class="more-btn label js-only" type="button" data-list-more aria-controls="{{ $listId }}" aria-expanded="false" data-less="Show fewer ↑">Show {{ sub (len $items) $limit }} more ↓</button>
+  {{- end }}
 </section>

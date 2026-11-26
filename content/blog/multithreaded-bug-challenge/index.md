@@ -12,7 +12,7 @@ Challenge: find the sequence of operations that causes the assertion on line `3.
 
 Initial state:
 
-```
+```text
 sync = source = is_processing = 0
 READY_VALUE = 2
 ```
@@ -21,7 +21,7 @@ Pseudocode (all 3 threads run in an infinite loop):
 
 Thread 1:
 
-```
+```text
 loop:
 1. if source != READY_VALUE:
 1.2. source += 1
@@ -32,7 +32,7 @@ loop:
 
 Thread 2:
 
-```
+```text
 loop:
 3. if (sync != 0 && is_processing == 0):
 3.1. assert (sync != 0)
@@ -43,7 +43,7 @@ loop:
 
 Thread 3:
 
-```
+```text
 loop:
 4. if queue>0:
 4.1. queue -= 1

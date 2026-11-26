@@ -148,6 +148,8 @@
   html:not([data-theme="light"]) .chroma .gt { color:#ff7b72 }
   html:not([data-theme="light"]) .chroma .gl { text-decoration:underline }
   html:not([data-theme="light"]) .chroma .w { color:#6e7681 }
+  /* Tokens github-dark leaves uncolored: reset the light-theme colors so they use the dark text color. */
+  html:not([data-theme="light"]) .chroma :is(.p, .na, .nb, .bp) { color:inherit }
 }
 html[data-theme="dark"] .chroma { color:#e6edf3;-webkit-text-size-adjust:none; }
 html[data-theme="dark"] .chroma .err { color:#f85149 }
@@ -226,3 +228,4 @@ html[data-theme="dark"] .chroma .gu { color:#79c0ff }
 html[data-theme="dark"] .chroma .gt { color:#ff7b72 }
 html[data-theme="dark"] .chroma .gl { text-decoration:underline }
 html[data-theme="dark"] .chroma .w { color:#6e7681 }
+html[data-theme="dark"] .chroma :is(.p, .na, .nb, .bp) { color:inherit }

@@ -25,6 +25,7 @@ experience:
   - title: Presidential Graduate Research Fellowship (PGRF)
     company: San Diego State University
     company_url: 'https://www.sdsu.edu'
+    company_logo: sdsu
     location: San Diego, CA
     date_start: '2025-09-01'
     date_end: '2027-12-01'

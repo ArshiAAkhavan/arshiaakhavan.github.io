@@ -38,7 +38,7 @@ Boehm's take on the problem was that we're dealing with mathematical expressions
 
 For integers this is relatively easy. We just use `big int`s instead of `int`. A `big int` is implemented by giving you one `int` per digit: instead of being a single variable, your number is an array of variables where each cell holds one digit. In this setup the four basic operations take a bit longer, but in a world where we can do 100 million operations in under a second, you barely feel the slowdown. This approach alone easily solves the example we started with.
 
-```
+```rust
 use num_bigint::BigInt;
 type Num = BigInt;
 ```
@@ -47,7 +47,7 @@ Unfortunately, though, the real numbers are a much bigger deal than that.
 
 The next step is supporting rational numbers (fractions). The solution here is simple too: instead of each number being one `big int`, each number becomes two `big int`s, one for the numerator and one for the denominator, and then we do our four basic operations on fractions. This does have a problem, though, which Boehm points out in his paper: when you want to compute `a/b + c/d`, you get `(bd)/(ad+bc)`, and if you don't simplify the fraction (or it can't be simplified), you're effectively building arrays for `ad`, `bc` and `bd` that are twice as long as a, b, c and d. That means that with every addition, subtraction, multiplication or division, the amount of data you're dealing with doubles, which isn't scalable at all.
 
-```
+```rust
 pub(crate) struct Num {
     // numinator holds the sign.
     numinator: BigInt,
@@ -57,7 +57,7 @@ pub(crate) struct Num {
 
 On top of that, we still don't support irrational numbers! The next solution is to look at every number as the root of a polynomial equation. For example, 2 is the root of `x-2`, and the square root of 2 is the root of `x*x-2` when x is positive. As you can see, high school math finally paid off! (happy high school teacher noises!) But this representation has its own problems. For example, adding two numbers gives you a new equation whose root is the sum of the roots of the two equations, and multiplying two numbers turns into substituting one equation into the other!
 
-```
+```rust
 struct Num {
     factors: Vec<i32>,
 }
@@ -69,7 +69,7 @@ To handle these, we define a concept called recursive real numbers: numbers for 
 
 The advantage of storing numbers this way over the previous approaches is that it's lazy. That is, you don't need to compute the value and allocate memory for it until the very last moment; knowing the function is enough! This saves you from all the error values that would otherwise pile up while evaluating a long mathematical expression; you just lazily chain functions together. The downside is that we're back to square one! I can now compute pi-pi to the Nth digit, but I can't be sure whether pi-pi is exactly 0 or just tends to 0! In other words, if a number isn't zero, I know that somewhere in these recursive computations it will diverge from zero, the function will halt, and I'll find out; but if the number really is 0, the function keeps going forever and never halts.
 
-```
+```rust
 struct Num {
     recursive_real: fn(err: f64) -> f64,
 }
@@ -111,7 +111,7 @@ So here, another neat idea comes into play! Let's go over the problem and the so
 
 So the solution is to use a combination of both! This is where Boehm comes in with the following structure:
 
-```
+```rust
 struct Num {
     rational: Rational,
     real: Real,

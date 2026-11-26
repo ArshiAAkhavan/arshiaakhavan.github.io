@@ -119,6 +119,21 @@
     revealTarget();
   }
 
+  /* ---------- Lists that show only their first few entries ---------- */
+  document.querySelectorAll("[data-list-more]").forEach((btn) => {
+    const list = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!list) return;
+    const more = btn.textContent;
+    btn.addEventListener("click", () => {
+      const open = list.classList.toggle("show-all");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? btn.dataset.less : more;
+      const sec = list.closest("section");
+      if (!open && sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: "start" });
+      initFolds();
+    });
+  });
+
   /* ---------- Toggles (abstract, BibTeX) ---------- */
   document.querySelectorAll("[data-toggle]").forEach((btn) => {
     btn.addEventListener("click", () => {

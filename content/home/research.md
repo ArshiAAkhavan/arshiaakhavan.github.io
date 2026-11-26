@@ -26,6 +26,7 @@ experience:
   - title: Graduate Research Assistant
     company: San Diego State University
     company_url: 'https://www.sdsu.edu'
+    company_logo: sdsu
     location: San Diego, CA
     date_start: '2025-09-01'
     description: |2-
@@ -39,6 +40,7 @@ experience:
   - title: Research Collaborator (AEBench)
     company: University of Illinois Urbana-Champaign
     company_url: 'https://github.com/AEBench/AEBench'
+    company_logo: uiuc
     location: Remote
     date_start: '2026-06-01'
     description: |2-

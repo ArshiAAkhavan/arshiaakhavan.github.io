@@ -36,7 +36,7 @@ The smallest unit of data in Git is called an object. Every object consists of a
 
 Here's a glimpse of Git's object storage:
 
-```
+```console
 /usr/bin/ls .git/objects
 00  07  0e  17  1f  28  2e  37  3e  45  4e  57  60  69 
 71  78  84  8b  95  9d  a6  ae  b4  ba  c2  c9  d3  dd  
@@ -52,13 +52,13 @@ The thing is, one of Git's big goals is speed. For example, it wants `git checko
 
 Another interesting detail is the subfoldering on the first two characters of the hash inside the `objects` directory. If you've noticed, an object with hash 123456... isn't stored at
 
-```
+```text
 .git/objects/123456...
 ```
 
 but at
 
-```
+```text
 .git/objects/12/3456...
 ```
 
@@ -76,7 +76,7 @@ Below I'll introduce a few handy ones that also come in useful for this challeng
 
 This command lets you see an object's type, size, and contents. You run it with one of three flags: `-s`, `-t`, or `-p`.
 
-```
+```console
 $> git rev-parse HEAD
 d49ff6514c7bf1f6f558608b6637c8ac8df27d73
 
@@ -97,7 +97,7 @@ add some comments
 
 If you already know the object's type, you can also give it directly:
 
-```
+```console
 $> git cat-file blob de1e40e421ff241facff84419f903bc09c89aaaf
 [package]
 name = "codecrafters-git"
@@ -119,7 +119,7 @@ thiserror = "1.0.38"
 
 This command shows trees too, but for nicer output you should use `ls-tree`:
 
-```
+```console
 git ls-tree d722c49a854b58495c43ec375f3b99a17164b996
 100644 blob 73fab072c5adfcb0a8712064618e210ca7c5d540    .gitignore
 100644 blob 9df45bf151498450284b22f89b87f698b8433330    Cargo.lock
@@ -143,7 +143,7 @@ And then there's the smart protocol, whose goal is to speed things along. It bas
 
 Here's a sample pkt-line message:
 
-```
+```text
 0000
 0032want 7b8eb72b9dfa14a28ed22d7618b3cdecaa5d5be0
 0000
@@ -156,7 +156,7 @@ In the example above, we've asked the server for everything needed to build the 
 
 If you want to play around with it some more, you can use these two curl commands:
 
-```
+```bash
 # fetch refs
 curl  'https://github.com/codecrafters-io/git-sample-2/info/refs?service=git-upload-pack' -o -
 

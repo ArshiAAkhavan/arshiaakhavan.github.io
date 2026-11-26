@@ -1,9 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Ark VPN: client to server over UDP, server to internet over TCP, and the reverse">
-  <rect class="box" x="10" y="28" width="50" height="70" rx="6"/><text class="t" x="35" y="67" text-anchor="middle">client</text>
-  <rect class="box2" x="86" y="28" width="56" height="70" rx="6"/><text class="t2" x="114" y="67" text-anchor="middle">server</text>
-  <rect class="box" x="168" y="28" width="62" height="70" rx="6"/><text class="t" x="199" y="67" text-anchor="middle">internet</text>
-  <path class="ln" d="M61 46h21m-5-4 5 4-5 4M143 46h21m-5-4 5 4-5 4M61 82h21m-5-4 5 4-5 4M143 82h21m-5-4 5 4-5 4"/>
-  <text class="tm" x="73" y="40" text-anchor="middle">UDP</text><text class="tm" x="155" y="40" text-anchor="middle">TCP</text>
-  <text class="tm" x="73" y="76" text-anchor="middle">TCP</text><text class="tm" x="155" y="76" text-anchor="middle">UDP</text>
-  <text class="tm" x="120" y="120" text-anchor="middle">protocol swap hides server</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Ark VPN: the client wraps each TCP segment in EDNS option 65001 of a DNS A query for leader.ir. and sends it over UDP; the Ark server unwraps it and forwards plain TCP to the destination, and the reverse on the way back">
+  <!-- Path: client <-> (UDP, DNS/EDNS) <-> Ark server <-> (TCP) <-> destination -->
+  <rect class="box" x="8" y="8" width="42" height="22" rx="5"/><text class="t xs" x="29" y="22" text-anchor="middle">client</text>
+  <rect class="box2" x="120" y="8" width="46" height="22" rx="5"/><text class="t2 xs" x="143" y="22" text-anchor="middle">Ark srv</text>
+  <rect class="box" x="192" y="8" width="40" height="22" rx="5"/><text class="t xs" x="212" y="22" text-anchor="middle">dest</text>
+  <path class="ln" d="M54 19h62m-4-3.5 4 3.5-4 3.5M54 19m4-3.5-4 3.5 4 3.5M170 19h18m-4-3.5 4 3.5-4 3.5M170 19m4-3.5-4 3.5 4 3.5"/>
+  <text class="tm xs" x="85" y="14" text-anchor="middle">UDP · DNS</text>
+  <text class="tm xs" x="179" y="14" text-anchor="middle">TCP</text>
+  <text class="tm xs" x="29" y="40" text-anchor="middle">wrap</text>
+  <text class="tm xs" x="143" y="40" text-anchor="middle">unwrap</text>
+  <path class="dash thin" d="M85 23v23"/>
+
+  <!-- One packet on the UDP leg, layer by layer -->
+  <rect class="box thin" x="8" y="46" width="224" height="83" rx="5"/>
+  <text class="tm xs" x="13" y="55">UDP datagram</text>
+  <rect class="soft" x="12" y="59" width="216" height="66" rx="4"/>
+  <text class="tm xs" x="17" y="68">DNS message</text>
+
+  <rect class="box thin" x="16" y="72" width="30" height="49" rx="3"/>
+  <text class="t xs" x="31" y="94" text-anchor="middle">hdr</text>
+  <text class="tm xxs" x="31" y="104" text-anchor="middle">RD=1</text>
+
+  <rect class="box thin" x="50" y="72" width="58" height="49" rx="3"/>
+  <text class="tm xxs" x="79" y="85" text-anchor="middle">question</text>
+  <text class="t xs" x="79" y="98" text-anchor="middle">leader.ir.</text>
+  <text class="tm xxs" x="79" y="108" text-anchor="middle">A  IN</text>
+
+  <rect class="box thin" x="112" y="72" width="112" height="49" rx="3"/>
+  <text class="tm xs" x="117" y="81">EDNS OPT RR</text>
+  <rect class="dash thin" x="116" y="85" width="104" height="32" rx="3"/>
+  <text class="tm xxs" x="121" y="93">option 65001 (ARK)</text>
+  <rect class="box2" x="120" y="97" width="38" height="16" rx="2"/>
+  <rect class="box2" x="160" y="97" width="56" height="16" rx="2"/>
+  <text class="t2 xs" x="139" y="108" text-anchor="middle">TCP hdr</text>
+  <text class="t2 xs" x="188" y="108" text-anchor="middle">payload</text>
 </svg>

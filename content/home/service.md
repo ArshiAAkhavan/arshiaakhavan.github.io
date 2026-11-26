@@ -16,6 +16,11 @@ subtitle:
 #   Refer to https://wowchemy.com/docs/customization/#date-format
 date_format: '2006'
 
+# Show only title + metadata; descriptions open with "View more".
+collapse_descriptions: true
+# Show the first N entries; the rest open with a "Show more" button.
+show_first: 3
+
 # Experiences.
 #   Add/remove as many `experience` items below as you like.
 #   Required fields are `title`, `company`, and `date_start`.
@@ -26,6 +31,7 @@ experience:
   - title: Artifact Evaluation Committee Member
     company: USENIX Annual Technical Conference (ATC '26)
     company_url: ''
+    company_logo: usenix
     date_start: '2026-01-01'
     date_end: '2026-12-31'
     description:

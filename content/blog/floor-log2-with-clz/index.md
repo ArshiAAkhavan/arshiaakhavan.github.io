@@ -10,13 +10,13 @@ Uncle Intel has two built-in instructions, `CLZ` and `BSR`, which stand for Coun
 
 One neat use for them is `floor(log2(n))`: instead of actually computing it, you can get it with nothing more than `clz` and an `add/sub`:
 
-```
+```c
 floor(log2(n)) = sizeof(n) - 1 - clz(n) 
 ```
 
 GCC has a function, `__builtin_clz`, that does this, and Rust has `leading_zeros` (and its little brother, `leading_ones`). For example, to get the floor of the log in Rust, you could write a function like this:
 
-```
+```rust
 use num::PrimInt;
 
 fn log2<T: PrimInt>(n: T) -> usize {
@@ -26,7 +26,7 @@ fn log2<T: PrimInt>(n: T) -> usize {
 
 Then again, it looks like Rust itself also has an `ilog2` function that does exactly this:
 
-```
+```rust
 pub const fn ilog2(self) -> u32 {
     if let Some(log) = self.checked_ilog2() {
         log

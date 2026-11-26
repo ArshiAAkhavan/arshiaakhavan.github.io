@@ -231,6 +231,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .exp-meta { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
 .dot { margin: 0 8px; color: var(--muted); }
 .exp-desc { font-size: 14px; }
+.exp-more > summary { display: inline-block; list-style: none; }
+.exp-more > summary::-webkit-details-marker { display: none; }
+.exp-more > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.exp-more[open] .when-closed { display: none; }
+.exp-more[open] .when-open { display: inline; }
+.exp-more > .exp-desc { margin-top: 6px; }
+html.js .exp-list:not(.show-all) > .is-extra { display: none; }
+.exp-list + .more-btn { margin-top: 6px; }
 
 /* Projects */
 .filters { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -268,6 +276,9 @@ html.js .cards:not(.show-all):not(.is-filtered) .is-extra { display: none; }
 .card-pic .t { fill: var(--text); font-family: var(--f-body); font-size: 11px; }
 .card-pic .t2 { fill: var(--on-accent); font-family: var(--f-body); font-size: 11px; font-weight: 600; }
 .card-pic .tm { fill: var(--muted); font-family: var(--f-body); font-size: 10px; }
+.card-pic .xs { font-size: 8px; }
+.card-pic .xxs { font-size: 7px; }
+.card-pic .thin { stroke-width: 1; }
 
 /* Blog lists */
 .posts { list-style: none; margin: 0; padding: 0; display: grid; }

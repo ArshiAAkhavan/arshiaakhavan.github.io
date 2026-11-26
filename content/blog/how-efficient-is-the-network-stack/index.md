@@ -45,7 +45,7 @@ According to the OSI model, a network is made up of 7 layers. What exactly each 
 
 In general, at every layer, your job is to get a bunch of data, in the form of a packet (the unit of data at each layer, like a fragment, frame, packet, segment, stream, ...), from a source to a destination. In very simple terms, you can think of a packet like this:
 
-```
+```text
 -----------------------------
 | header | payload | footer |
 -----------------------------
@@ -57,7 +57,7 @@ The important point here is that the payload of a packet at layer N is usually a
 
 (The diagram below looks better on a laptop.)
 
-```
+```text
 +----+------------------------------------------------------------+----+
 |    | +====+==============================================+====+ |    |
 |    | |    | +~~~~+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~+~~~~+ |    | |    |
@@ -97,14 +97,14 @@ This layer is our entry point into the world of networking. At this layer, we'll
 
 So, all in all, we can assume we're sending the following request:
 
-```
+```http
 GET / HTTP/1.1
 Host: x.ir 
 ```
 
 This request needs 25 characters in total:
 
-```
+```text
 | Component  | Content    | Characters |
 |------------|------------|------------|
 | Method     | GET        |     3      |
@@ -150,7 +150,7 @@ At this layer, we're dealing with IPv4. This layer is relatively simpler. The IP
 
 So each packet is 20 bytes of IP header plus the size of the packet at layer 4, which means:
 
-```
+```text
 (160+256) + (160+384) = 960
 ```
 
@@ -162,7 +162,7 @@ In this protocol, packets have a footer in addition to a header. At layer 2, pac
 
 So in total, each packet has 336 bits of overhead, and since we had 2 layer 3 packets, we have 2 packets here too, and the total amount of data sent comes to:
 
-```
+```text
 (336+(160+256)) + (336+(160+(160+224))) = 1632  bit
 ```
 
@@ -189,7 +189,7 @@ The solution Wi-Fi uses is to XOR the data bits with a series of random bits. Th
 
 So, all in all, the amount of data sent for our packets comes to:
 
-```
+```text
 layer 2 first packet = (336+(160+256)) = 752 
 layer 2 second packet = (336+(160+(160+224))) = 880 
 
@@ -214,7 +214,7 @@ For the second part, since our number is a measure of time rather than bits, I'l
 
 So in total, we have to wait 90 microseconds per packet, which, at Wi-Fi 5's transmission rate of 866.7 Mbps, is equivalent to:
 
-```
+```text
 886.7*1e6*90*1e-6 = 78,003 bit
 ```
 
@@ -225,13 +225,13 @@ Add the 6240 bits of transmitted data, and it comes to 162246 bits!
 So to transfer one byte of data (a request for "/" from a site), we move about 6240 bits of real data, and we waste the equivalent of 162246 bits of our resources.
 So the efficiency of the transmitted data comes to:
 
-```
+```text
 8/6240 = 0.001282051282
 ```
 
 and the efficiency of the hardware and the available bandwidth comes to:
 
-```
+```text
 8/162246 = 0.00004930784118 
 ```
 
