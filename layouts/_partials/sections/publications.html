@@ -1,0 +1,12 @@
+{{- $b := .block -}}
+{{- $author := .author -}}
+{{- $folder := index ($b.Params.content.filters.folders | default (slice "publication")) 0 -}}
+{{- $pubs := (site.GetPage (printf "/%s" $folder)).Pages.ByDate -}}
+{{- if ne $b.Params.content.order "asc" }}{{ $pubs = $pubs.Reverse }}{{ end -}}
+{{- with $b.Params.content.count }}{{ $pubs = first . $pubs }}{{ end -}}
+<section id="{{ .id }}" class="sec">
+  {{ partial "section-head.html" (dict "id" .id "title" $b.Title) }}
+  <ol class="pubs">
+    {{- range $pubs }}{{ partial "publication.html" (dict "p" . "author" $author) }}{{ end }}
+  </ol>
+</section>

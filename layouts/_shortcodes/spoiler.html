@@ -1,0 +1,10 @@
+{{- /*
+  Hidden text that is revealed on click, like Telegram spoilers.
+  Usage: {{< spoiler >}}text{{< /spoiler >}}. Multi-line content renders as a block.
+*/ -}}
+{{- $inner := .Inner | strings.TrimSpace -}}
+{{- if in $inner "\n" -}}
+<div class="spoiler spoiler-block" tabindex="0" role="button" aria-expanded="false" title="Spoiler: click to reveal">{{ $inner | .Page.RenderString (dict "display" "block") }}</div>
+{{- else -}}
+<span class="spoiler" tabindex="0" role="button" aria-expanded="false" title="Spoiler: click to reveal">{{ $inner | .Page.RenderString }}</span>
+{{- end -}}

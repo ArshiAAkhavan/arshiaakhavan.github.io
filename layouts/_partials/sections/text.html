@@ -1,0 +1,5 @@
+{{- /* A section that is just markdown (e.g. Teaching). */ -}}
+<section id="{{ .id }}" class="sec">
+  {{ partial "section-head.html" (dict "id" .id "title" .block.Title) }}
+  <div class="prose" data-fold>{{ .block.Content }}</div>
+</section>

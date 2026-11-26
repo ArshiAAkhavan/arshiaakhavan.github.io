@@ -1,0 +1,12 @@
+{{- $blog := site.GetPage "/blog" -}}
+{{- $posts := $blog.Pages.ByDate.Reverse -}}
+<section id="{{ .id }}" class="sec">
+  {{ partial "section-head.html" (dict "id" .id "title" .block.Title) }}
+  {{- with $blog.Description }}<p class="sec-lede">{{ . }}</p>{{ end }}
+  <ol class="posts">
+    {{- range first (site.Params.blog.home_count | default 5) $posts }}{{ partial "post-item.html" . }}{{ end }}
+  </ol>
+  {{- if gt (len $posts) 0 }}
+  <a class="more-link label" href="{{ $blog.RelPermalink }}">All {{ len $posts }} posts →</a>
+  {{- end }}
+</section>

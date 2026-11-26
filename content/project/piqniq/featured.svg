@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Breathing guide circles beside a location pin that alerts two emergency contacts">
+  <circle class="dash" cx="64" cy="56" r="40"/><circle class="box" cx="64" cy="56" r="27"/><circle class="box2" cx="64" cy="56" r="13"/>
+  <path class="box2" d="M148 78 136.5 56A13 13 0 1 1 159.5 56Z"/><circle class="box" cx="148" cy="50" r="5"/>
+  <path class="ln" d="M166 47 192 33M189.5 38.9 192 33 185.7 31.8M166 63 192 79M185.6 79.8 192 79 189.8 73"/>
+  <circle class="box" cx="208" cy="20" r="6"/><path class="box" d="M197 40a11 11 0 0 1 22 0z"/>
+  <circle class="box" cx="208" cy="78" r="6"/><path class="box" d="M197 98a11 11 0 0 1 22 0z"/>
+  <text class="tm" x="120" y="121" text-anchor="middle">breathing guide + SOS alert</text>
+</svg>

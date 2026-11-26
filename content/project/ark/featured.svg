@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Ark VPN: client to server over UDP, server to internet over TCP, and the reverse">
+  <rect class="box" x="10" y="28" width="50" height="70" rx="6"/><text class="t" x="35" y="67" text-anchor="middle">client</text>
+  <rect class="box2" x="86" y="28" width="56" height="70" rx="6"/><text class="t2" x="114" y="67" text-anchor="middle">server</text>
+  <rect class="box" x="168" y="28" width="62" height="70" rx="6"/><text class="t" x="199" y="67" text-anchor="middle">internet</text>
+  <path class="ln" d="M61 46h21m-5-4 5 4-5 4M143 46h21m-5-4 5 4-5 4M61 82h21m-5-4 5 4-5 4M143 82h21m-5-4 5 4-5 4"/>
+  <text class="tm" x="73" y="40" text-anchor="middle">UDP</text><text class="tm" x="155" y="40" text-anchor="middle">TCP</text>
+  <text class="tm" x="73" y="76" text-anchor="middle">TCP</text><text class="tm" x="155" y="76" text-anchor="middle">UDP</text>
+  <text class="tm" x="120" y="120" text-anchor="middle">protocol swap hides server</text>
+</svg>

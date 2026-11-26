@@ -1,0 +1,49 @@
+{{- $author := site.GetPage "/authors/admin" -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := site.Title }}
+{{- if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end }}
+{{- $desc := site.Params.description }}
+{{- if not .IsHome }}{{ $desc = .Description | default .Summary | plainify | default site.Params.description }}{{ end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ with $author }}{{ .Title }}{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fcfafb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
+
+{{- /* Link previews */}}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
+{{- with $author }}{{ with .Resources.GetMatch "avatar*" }}
+{{- $og := .Fill "600x600 smart jpg q80" }}
+<meta property="og:image" content="{{ $og.Permalink }}">
+{{- end }}{{ end }}
+{{- if and .IsPage (eq .Section "blog") }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+
+{{- /* Theme: apply a saved choice before first paint; otherwise follow the OS. */}}
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add("js");
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {}
+  })();
+</script>
+
+<link rel="preload" href="{{ "fonts/jetbrains-mono-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $css := slice (resources.Get "css/main.css") (resources.Get "css/chroma.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{- with resources.Get "media/icon.png" }}
+<link rel="icon" type="image/png" sizes="32x32" href="{{ (.Resize "32x32").RelPermalink }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ (.Resize "180x180").RelPermalink }}">
+{{- end }}
+{{- with site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} · Blog" href="{{ .RelPermalink }}">
+{{- end }}{{ end }}

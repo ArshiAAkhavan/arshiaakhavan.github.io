@@ -1,0 +1,9 @@
+{{- /*
+  Inline an SVG icon from assets/icons/<name>.svg (Font Awesome Free, CC BY 4.0).
+  Accepts a few legacy Wowchemy names so existing content keeps working.
+*/ -}}
+{{- $aliases := dict "linkedin" "linkedin-in" "file-alt" "file-pdf" "file-lines" "file-pdf" "external-link-alt" "arrow-up-right-from-square" -}}
+{{- $name := index $aliases . | default . -}}
+{{- $res := resources.Get (printf "icons/%s.svg" $name) | default (resources.Get "icons/link.svg") -}}
+{{- $svg := $res.Content | replaceRE `<!--[\s\S]*?-->` "" | replaceRE `^<svg ` `<svg class="icon" aria-hidden="true" focusable="false" ` -}}
+{{- $svg | safeHTML -}}

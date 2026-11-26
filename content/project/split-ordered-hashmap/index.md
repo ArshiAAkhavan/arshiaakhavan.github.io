@@ -1,5 +1,6 @@
 ---
 title: Hash Map Based on Split-Ordered Lists
+featured: true
 summary: |2-
     * Implemented a concurrent, lock-free hash map in **Rust** based on the [split-ordered lists](https://dl.acm.org/doi/abs/10.1145/1147954.1147958) paper.
 

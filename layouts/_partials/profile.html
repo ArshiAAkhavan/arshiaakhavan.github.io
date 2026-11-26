@@ -1,0 +1,32 @@
+{{- /* Profile column. Context: the author page (content/authors/admin). */ -}}
+<aside class="profile" aria-label="Profile">
+  <div class="profile-in">
+    {{- with .Resources.GetMatch "avatar*" }}
+      {{- $img := .Fill "440x440 smart webp q82" }}
+      <img class="avatar" src="{{ $img.RelPermalink }}" width="220" height="220" alt="Photo of {{ $.Title }}">
+    {{- end }}
+    <div class="profile-id">
+      <h1 class="name">{{ .Title }}</h1>
+      {{- with .Params.role }}<p class="role">{{ . | markdownify }}</p>{{ end }}
+      {{- range .Params.organizations }}
+      <p class="org">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .name }}{{ with .url }}</a>{{ end }}</p>
+      {{- end }}
+    </div>
+    {{- with .Params.status }}<p class="status label">{{ . }}</p>{{ end }}
+    {{- with .Params.cv }}
+    <div class="cv-buttons">
+      {{- range $i, $c := . }}
+      <a class="btn{{ if eq $i 0 }} btn-primary{{ end }} label" href="{{ $c.url | relURL }}" target="_blank" rel="noopener">{{ partial "icon.html" "download" }}<span>{{ $c.name }}</span></a>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- with .Params.social }}
+    <ul class="social label">
+      {{- range . }}
+      {{- $external := hasPrefix .link "http" }}
+      <li><a href="{{ .link }}"{{ if $external }} target="_blank" rel="noopener me"{{ end }}>{{ partial "icon.html" .icon }}<span>{{ .name | default .icon }}</span></a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</aside>

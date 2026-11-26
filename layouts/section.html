@@ -1,0 +1,13 @@
+{{- define "main" }}
+<main id="main" class="page">
+  <header class="page-head">
+    <p class="crumbs label"><a href="{{ "/" | relURL }}">{{ site.Title }}</a><span aria-hidden="true">/</span>{{ .Title }}</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Description }}<p class="sec-lede">{{ . }}</p>{{ end }}
+    {{- with .OutputFormats.Get "rss" }}<p class="label"><a class="rss-link" href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }}RSS feed</a></p>{{ end }}
+  </header>
+  <ol class="posts">
+    {{- range .Pages.ByDate.Reverse }}{{ partial "post-item.html" . }}{{ end }}
+  </ol>
+</main>
+{{- end }}

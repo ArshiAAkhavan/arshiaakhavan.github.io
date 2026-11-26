@@ -1,0 +1,45 @@
+{{- /*
+  BibTeX for a publication. Uses `cite.bib` from the publication's folder when present,
+  otherwise builds an entry from the front matter.
+  Context: dict "p" (publication page) "author" (author page).
+*/ -}}
+{{- $p := .p -}}
+{{- $author := .author -}}
+{{- with $p.Resources.GetMatch "cite.bib" -}}
+{{- .Content | strings.TrimSpace -}}
+{{- else -}}
+{{- $t := string (index ($p.Params.publication_types | default (slice "0")) 0) -}}
+{{- /* Authors as "Last, First" */ -}}
+{{- $names := slice -}}
+{{- range $p.Params.authors -}}
+  {{- if eq . "admin" -}}
+    {{- $names = $names | append (printf "%s, %s" $author.Params.last_name $author.Params.first_name) -}}
+  {{- else -}}
+    {{- $parts := split . " " -}}
+    {{- $last := index $parts (sub (len $parts) 1) -}}
+    {{- $first := delimit (first (sub (len $parts) 1) $parts) " " -}}
+    {{- $names = $names | append (printf "%s, %s" $last $first) -}}
+  {{- end -}}
+{{- end -}}
+{{- $firstLast := index (split (index $names 0) ",") 0 | lower -}}
+{{- $word := index (split ($p.Title | lower | replaceRE `[^a-z0-9 ]` "") " ") 0 -}}
+{{- $key := printf "%s%s%s" $firstLast ($p.Date.Format "2006") $word | replaceRE `[^a-z0-9]` "" -}}
+{{- $kind := "misc" -}}{{- $venueField := "howpublished" -}}
+{{- if eq $t "1" }}{{ $kind = "inproceedings" }}{{ $venueField = "booktitle" }}{{ end -}}
+{{- if eq $t "2" }}{{ $kind = "article" }}{{ $venueField = "journal" }}{{ end -}}
+{{- $doi := $p.Params.doi | default "" | replaceRE `^https?://(dx\.)?doi\.org/` "" -}}
+@{{ $kind }}{ {{- $key }},
+  title = { {{- $p.Title -}} },
+  author = { {{- delimit $names " and " -}} },
+{{- with $p.Params.publication }}
+  {{ $venueField }} = { {{- . | plainify -}} },
+{{- end }}
+  year = { {{- $p.Date.Format "2006" -}} },
+{{- with $doi }}
+  doi = { {{- . -}} },
+{{- end }}
+{{- with $p.Params.url_pdf }}
+  url = { {{- . -}} },
+{{- end }}
+}
+{{- end -}}

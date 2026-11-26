@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Duelyst clone: two units facing off on a 9 by 5 board, with a hand of cards">
+  <rect class="box" x="12" y="18" width="135" height="75" rx="3"/>
+  <path class="ln" d="M27 18v75M42 18v75M57 18v75M72 18v75M87 18v75M102 18v75M117 18v75M132 18v75M12 33h135M12 48h135M12 63h135M12 78h135"/>
+  <circle class="box2" cx="49.5" cy="55.5" r="5"/><circle class="box" cx="109.5" cy="55.5" r="5"/>
+  <path class="ln" d="M57 55.5h42m-4-4 4 4-4 4"/>
+  <rect class="box2" x="162" y="40" width="20" height="30" rx="3"/><text class="t2" x="172" y="59" text-anchor="middle">2</text>
+  <rect class="box" x="186" y="40" width="20" height="30" rx="3"/><text class="t" x="196" y="59" text-anchor="middle">4</text>
+  <rect class="box" x="210" y="40" width="20" height="30" rx="3"/><text class="t" x="220" y="59" text-anchor="middle">7</text>
+  <text class="tm" x="196" y="86" text-anchor="middle">hand</text>
+  <text class="tm" x="120" y="120" text-anchor="middle">Duelyst clone in JavaFX</text>
+</svg>

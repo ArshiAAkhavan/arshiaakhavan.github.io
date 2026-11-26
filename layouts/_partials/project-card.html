@@ -1,0 +1,34 @@
+{{- /* Context: dict "p" (project page) "labels" (lowercase tag -> label). */ -}}
+{{- $p := .p -}}
+{{- $labels := .labels -}}
+{{- $link := $p.Params.external_link -}}
+{{- if not $link }}{{ with $p.Params.links }}{{ $link = (index . 0).url }}{{ end }}{{ end -}}
+{{- $tags := slice -}}
+{{- range $p.Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end -}}
+<article class="card{{ if not $p.Params.featured }} is-extra{{ end }}" data-tags="{{ delimit $tags " " }}">
+  <div class="card-pic">
+    {{- with $p.Resources.GetMatch "featured.svg" }}{{ .Content | safeHTML }}
+    {{- else }}{{ with $p.Resources.GetMatch "featured.*" }}
+      {{- $img := .Fill "640x360 smart webp q80" }}
+      <img src="{{ $img.RelPermalink }}" width="320" height="180" alt="" loading="lazy">
+    {{- end }}{{ end }}
+  </div>
+  <div class="card-body">
+    <h3 class="card-title">
+      {{- with $link }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ $p.Title }}{{ with $link }}</a>{{ end -}}
+    </h3>
+    <p class="card-date label">{{ $p.Date.Format "Jan 2006" }}</p>
+    <div class="card-text prose" data-fold="short">
+      {{- with $p.Params.summary }}{{ . | markdownify }}{{ end }}
+      {{- $p.Content }}
+    </div>
+    {{- with $tags }}
+    <ul class="chips chips-sm">{{ range . }}<li class="chip label">{{ index $labels . | default . }}</li>{{ end }}</ul>
+    {{- end }}
+    {{- with $p.Params.links }}
+    <div class="card-links label">
+      {{- range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" (.icon | default "link") }}{{ .name }}</a>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+</article>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Health monitor screen with an ECG trace and SpO2, heart rate and temperature readings">
+  <rect class="box" x="12" y="14" width="216" height="88" rx="8"/>
+  <path class="ln" d="M22 60h8l3-4 3 4h5l2 4 4-30 4 36 3-10h7q5-8 10 0h8h8l3-4 3 4h5l2 4 4-30 4 36 3-10h7q5-8 10 0h18"/>
+  <path class="dash" d="M152 24v68"/>
+  <text class="tm" x="162" y="40">SpO2</text><text class="t" x="220" y="40" text-anchor="end">98%</text>
+  <text class="tm" x="162" y="62">BPM</text><text class="t" x="220" y="62" text-anchor="end">72</text>
+  <text class="tm" x="162" y="84">°C</text><text class="t" x="220" y="84" text-anchor="end">36.8</text>
+  <text class="tm" x="120" y="121" text-anchor="middle">RPi 4 + Arduino sensors</text>
+</svg>

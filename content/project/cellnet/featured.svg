@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Unmodified curl traffic routed through simulated L1 to L3 stacks of a UE and a base station">
+  <rect class="box2" x="29" y="10" width="66" height="20" rx="5"/><text class="t2" x="62" y="24" text-anchor="middle">curl</text>
+  <rect class="box" x="145" y="10" width="66" height="20" rx="5"/><text class="t" x="178" y="24" text-anchor="middle">internet</text>
+  <rect class="box" x="34" y="44" width="56" height="18" rx="4"/><text class="t" x="62" y="57" text-anchor="middle">L3</text>
+  <rect class="box" x="34" y="64" width="56" height="18" rx="4"/><text class="t" x="62" y="77" text-anchor="middle">L2</text>
+  <rect class="box" x="34" y="84" width="56" height="18" rx="4"/><text class="t" x="62" y="97" text-anchor="middle">L1</text>
+  <rect class="box" x="150" y="44" width="56" height="18" rx="4"/><text class="t" x="178" y="57" text-anchor="middle">L3</text>
+  <rect class="box" x="150" y="64" width="56" height="18" rx="4"/><text class="t" x="178" y="77" text-anchor="middle">L2</text>
+  <rect class="box" x="150" y="84" width="56" height="18" rx="4"/><text class="t" x="178" y="97" text-anchor="middle">L1</text>
+  <path class="ln" d="M62 31v10m-4-5 4 5 4-5M178 43V33m-4 5 4-5 4 5"/>
+  <path class="dash" d="M91 93h58"/>
+  <text class="tm" x="120" y="87" text-anchor="middle">radio</text>
+  <text class="tm" x="22" y="77" text-anchor="middle">UE</text><text class="tm" x="218" y="77" text-anchor="middle">gNB</text>
+  <text class="tm" x="70" y="41">TCP/UDP</text>
+  <text class="tm" x="120" y="121" text-anchor="middle">simulated 4G/5G L1–L3</text>
+</svg>

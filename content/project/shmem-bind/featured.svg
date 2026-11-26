@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Two processes sharing one memory region">
+  <rect class="box" x="14" y="24" width="64" height="30" rx="6"/><text class="t" x="46" y="43" text-anchor="middle">proc A</text>
+  <rect class="box" x="14" y="80" width="64" height="30" rx="6"/><text class="t" x="46" y="99" text-anchor="middle">proc B</text>
+  <rect class="box2" x="132" y="44" width="92" height="46" rx="8"/><text class="t2" x="178" y="64" text-anchor="middle">/dev/shm</text><text class="t2" x="178" y="79" text-anchor="middle">region</text>
+  <path class="ln" d="M78 39 128 60m-6-6 6 6-8 2M78 95l50-21m-8-1 8 1-6 6"/>
+  <text class="tm" x="178" y="114" text-anchor="middle">Drop → unlink</text>
+</svg>

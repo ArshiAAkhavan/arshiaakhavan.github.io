@@ -1,5 +1,6 @@
 ---
 title: shmem-bind
+featured: true
 
 
 summary: |2-

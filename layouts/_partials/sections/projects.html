@@ -1,0 +1,24 @@
+{{- $b := .block -}}
+{{- $all := (site.GetPage "/project").Pages.ByDate.Reverse -}}
+{{- $featured := where $all "Params.featured" true -}}
+{{- $rest := where $all "Params.featured" "ne" true -}}
+{{- $ordered := $featured | append $rest -}}
+{{- /* Map lowercase tag -> filter button label, so chips read "Embedded" instead of "ERS". */ -}}
+{{- $labels := dict -}}
+{{- range $b.Params.content.filter_button }}{{ if ne .tag "*" }}{{ $labels = merge $labels (dict (lower .tag) .name) }}{{ end }}{{ end -}}
+<section id="{{ .id }}" class="sec">
+  {{ partial "section-head.html" (dict "id" .id "title" $b.Title) }}
+  {{- with $b.Params.content.filter_button }}
+  <div class="filters label js-only" role="group" aria-label="Filter projects by topic">
+    {{- range $i, $f := . }}
+    <button type="button" class="pill" data-filter="{{ lower $f.tag }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ $f.name }}</button>
+    {{- end }}
+  </div>
+  {{- end }}
+  <div class="cards" data-projects>
+    {{- range $ordered }}{{ partial "project-card.html" (dict "p" . "labels" $labels) }}{{ end }}
+  </div>
+  {{- if and $featured $rest }}
+  <button class="more-btn label js-only" type="button" data-show-all aria-expanded="false">Show all {{ len $all }} projects</button>
+  {{- end }}
+</section>

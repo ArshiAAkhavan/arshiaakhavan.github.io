@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Clock driven by a periodic real-time thread released every period on a timeline">
+  <circle class="box" cx="42" cy="60" r="28"/>
+  <path class="ln" d="M42 60V42M42 60l12 7M42 35v4M42 81v4M17 60h4M63 60h4"/>
+  <path class="ln" d="M86 88h140m-5-4 5 4-5 4M90 88V46m-4 5 4-5 4 5M124 88V46m-4 5 4-5 4 5M158 88V46m-4 5 4-5 4 5M192 88V46m-4 5 4-5 4 5"/>
+  <rect class="box2" x="90" y="72" width="14" height="16"/><rect class="box2" x="124" y="72" width="14" height="16"/><rect class="box2" x="158" y="72" width="14" height="16"/><rect class="box2" x="192" y="72" width="14" height="16"/>
+  <path class="ln" d="M90 33v8M124 33v8M90 37h34"/><text class="tm" x="107" y="29" text-anchor="middle">period</text>
+  <text class="tm" x="120" y="120" text-anchor="middle">periodic Realtime Java threads</text>
+</svg>

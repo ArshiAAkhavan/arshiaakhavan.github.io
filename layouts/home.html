@@ -1,0 +1,28 @@
+{{- define "main" }}
+{{- $author := site.GetPage "/authors/admin" }}
+{{- $home := site.GetPage "/home" }}
+{{- $sections := where ($home.Resources.ByType "page") "Params.active" "ne" false }}
+{{- $sections = sort $sections "Params.weight" }}
+{{- /* Consecutive "features" sections (Languages, Tools and Technologies) are merged into one Skills section. */}}
+{{- $skills := where $sections "Params.widget" "features" }}
+{{- $skillsDone := false }}
+<div class="layout">
+  {{- partial "profile.html" $author }}
+  <main id="main" class="main">
+    {{- range $sections }}
+      {{- $w := .Params.widget }}
+      {{- $ctx := dict "block" . "author" $author "id" .File.ContentBaseName }}
+      {{- if eq $w "about" }}{{ partial "sections/about.html" $ctx }}
+      {{- else if eq $w "collection" }}{{ partial "sections/publications.html" $ctx }}
+      {{- else if eq $w "experience" }}{{ partial "sections/experience.html" $ctx }}
+      {{- else if eq $w "blank" }}{{ partial "sections/text.html" $ctx }}
+      {{- else if eq $w "portfolio" }}{{ partial "sections/projects.html" $ctx }}
+      {{- else if eq $w "blog" }}{{ partial "sections/blog.html" $ctx }}
+      {{- else if eq $w "contact" }}{{ partial "sections/contact.html" $ctx }}
+      {{- else if eq $w "features" }}
+        {{- if not $skillsDone }}{{ partial "sections/skills.html" (dict "groups" $skills "id" .File.ContentBaseName) }}{{ $skillsDone = true }}{{ end }}
+      {{- end }}
+    {{- end }}
+  </main>
+</div>
+{{- end }}

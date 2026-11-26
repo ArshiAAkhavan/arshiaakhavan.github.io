@@ -1,75 +1,45 @@
-# Configuration of Hugo
-# Guide: https://wowchemy.com/docs/getting-started/
-# Hugo Documentation: https://gohugo.io/getting-started/configuration/#all-configuration-settings
-# This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
+# Hugo configuration
+# Docs: https://gohugo.io/configuration/
+# The site uses its own templates in `layouts/` (no external theme).
 
-title: ArshiA Akhavan # Website name
-baseURL: 'https://arshiaakhavan.github.io/' # Website URL
-
-############################
-## LANGUAGE
-############################
-
+title: ArshiA Akhavan
+baseURL: 'https://arshiaakhavan.me/'
+locale: en-US
 defaultContentLanguage: en
-hasCJKLanguage: false
-defaultContentLanguageInSubdir: false
-removePathAccents: true
 
-############################
-## MODULES
-############################
-
-module:
-  imports:
-    - path: github.com/wowchemy/wowchemy-hugo-themes/modules/wowchemy-plugin-netlify-cms
-    - path: github.com/wowchemy/wowchemy-hugo-themes/modules/wowchemy-plugin-netlify
-    - path: github.com/wowchemy/wowchemy-hugo-themes/modules/wowchemy-plugin-reveal
-    - path: github.com/wowchemy/wowchemy-hugo-themes/modules/wowchemy/v5
-
-############################
-## ADVANCED
-############################
-
-enableGitInfo: false
-summaryLength: 30
-paginate: 10
-enableEmoji: true
 enableRobotsTXT: true
-footnotereturnlinkcontents: <sup>^</sup>
-ignoreFiles: [\.ipynb$, .ipynb_checkpoints$, \.Rmd$, \.Rmarkdown$, _cache$]
-permalinks:
-  event: '/talk/:slug/'
-  tags: '/tag/:slug/'
-  categories: '/category/:slug/'
-  publication_types: '/publication-type/:slug/'
-disableAliases: true
+enableEmoji: true
+summaryLength: 30
+
+# No tag/category pages; tags are shown as chips only.
+disableKinds: [taxonomy, term]
+
 outputs:
-  home: [HTML, RSS, JSON, WebAppManifest, headers, redirects]
+  home: [HTML]
   section: [HTML, RSS]
+  page: [HTML]
+
+permalinks:
+  page:
+    blog: '/blog/:contentbasename/'
+
+markup:
+  goldmark:
+    renderer:
+      # Content uses a little inline HTML (`</br>`, `<a>` in project summaries).
+      unsafe: true
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: false
+
 imaging:
   resampleFilter: lanczos
-  quality: 75
+  jpeg:
+    quality: 82
+  webp:
+    quality: 82
   anchor: smart
-timeout: 600000
-taxonomies:
-  tag: tags
-  category: categories
-  publication_type: publication_types
-  author: authors
-markup:
-  _merge: deep
-related:
-  threshold: 80
-  includeNewer: true
-  toLower: true
-  indices:
-    - name: tags
-      weight: 100
-    - name: categories
-      weight: 70
-security:
-  _merge: deep
+
 sitemap:
-  _merge: deep
-minify:
-  _merge: deep
+  changeFreq: monthly

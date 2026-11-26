@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="PintOS: user programs make system calls into kernel threads and file system">
+  <text class="tm" x="12" y="32">user</text><text class="tm" x="12" y="55">syscall</text><text class="tm" x="12" y="81">kernel</text>
+  <rect class="box" x="62" y="16" width="162" height="24" rx="6"/><text class="t" x="143" y="32" text-anchor="middle">user programs</text>
+  <path class="dash" d="M62 51h162"/>
+  <path class="ln" d="M99 41v19m-4-5 4 5 4-5M187 41v19m-4-5 4 5 4-5"/>
+  <rect class="box2" x="62" y="64" width="74" height="26" rx="6"/><text class="t2" x="99" y="81" text-anchor="middle">threads</text>
+  <rect class="box2" x="150" y="64" width="74" height="26" rx="6"/><text class="t2" x="187" y="81" text-anchor="middle">filesys</text>
+  <text class="tm" x="120" y="120" text-anchor="middle">CS162 PintOS, in C</text>
+</svg>

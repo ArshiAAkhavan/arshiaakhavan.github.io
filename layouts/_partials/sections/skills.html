@@ -1,0 +1,17 @@
+{{- /* Merged "features" sections. Context: dict "groups" (section pages) "id". */ -}}
+<section id="{{ .id }}" class="sec">
+  {{ partial "section-head.html" (dict "id" .id "title" "Skills") }}
+  {{- range .groups }}
+  <div class="skill-group" id="{{ .File.ContentBaseName }}">
+    <h3 class="sub">{{ .Title }}</h3>
+    <ul class="skills">
+      {{- range .Params.feature }}
+      <li class="skill">
+        {{- if eq .icon_pack "custom" }}{{ with resources.Get (printf "media/icons/%s.svg" .icon) }}<span class="skill-icon"><img src="{{ .RelPermalink }}" alt="" width="26" height="26" loading="lazy"></span>{{ end }}{{ end -}}
+        <span class="label">{{ .name }}</span>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</section>

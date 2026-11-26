@@ -1,0 +1,38 @@
+{{- /* One publication entry. Context: dict "p" (publication page) "author" (author page). */ -}}
+{{- $p := .p -}}
+{{- $author := .author -}}
+{{- $types := dict "0" "Uncategorized" "1" "Conference paper" "2" "Journal article" "3" "Preprint" "4" "Report" "5" "Book" "6" "Book section" "7" "Thesis" "8" "Patent" -}}
+{{- $t := string (index ($p.Params.publication_types | default (slice "0")) 0) -}}
+{{- $id := $p.File.ContentBaseName | urlize -}}
+{{- $doi := $p.Params.doi | default "" -}}
+{{- $doiURL := cond (hasPrefix $doi "http") $doi (printf "https://doi.org/%s" $doi) -}}
+<li class="pub" id="pub-{{ $id }}">
+  <h3 class="pub-title">{{ $p.Title }}</h3>
+  <p class="pub-authors">
+    {{- range $i, $a := $p.Params.authors }}{{ if $i }}, {{ end }}
+      {{- if eq $a "admin" }}<span class="me">{{ $author.Title }}</span>{{ else }}{{ $a }}{{ end }}
+    {{- end -}}
+  </p>
+  <p class="pub-venue">
+    <span class="vtag label{{ if not (or $p.Params.publication_short (eq $t "1") (eq $t "2")) }} vtag-alt{{ end }}">{{ $p.Params.publication_short | default (index $types $t) }}</span>
+    <span class="label">{{ $p.Params.publication | markdownify }} · {{ $p.Date.Format "2006" }}</span>
+  </p>
+  <div class="pub-links label">
+    {{- with $p.Params.url_pdf }}<a class="pill" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "file-pdf" }}PDF</a>{{ end }}
+    {{- with $p.Params.url_code }}<a class="pill" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "code" }}Code</a>{{ end }}
+    {{- with $doi }}<a class="pill" href="{{ $doiURL }}" target="_blank" rel="noopener">{{ partial "icon.html" "link" }}DOI</a>{{ end }}
+    {{- range $kind := slice "dataset" "poster" "project" "slides" "source" "video" }}
+      {{- with index $p.Params (printf "url_%s" $kind) }}<a class="pill" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "link" }}{{ title $kind }}</a>{{ end }}
+    {{- end }}
+    {{- with $p.Params.links }}{{ range . }}<a class="pill" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" (.icon | default "link") }}{{ .name }}</a>{{ end }}{{ end }}
+    <button class="pill js-only" type="button" data-toggle="bib-{{ $id }}" aria-expanded="false" aria-controls="bib-{{ $id }}">{{ partial "icon.html" "quote-right" }}BibTeX</button>
+    {{- with $p.Params.abstract }}<button class="pill js-only" type="button" data-toggle="abs-{{ $id }}" aria-expanded="false" aria-controls="abs-{{ $id }}">{{ partial "icon.html" "book-open" }}Abstract</button>{{ end }}
+  </div>
+  {{- with $p.Params.abstract }}
+  <div class="pub-abstract" id="abs-{{ $id }}" hidden><p>{{ . | markdownify }}</p></div>
+  {{- end }}
+  <div class="pub-bib" id="bib-{{ $id }}" hidden>
+    <pre><code>{{ partial "bibtex.html" (dict "p" $p "author" $author) }}</code></pre>
+    <button class="pill copy-btn label" type="button" data-copy="bib-{{ $id }}">{{ partial "icon.html" "copy" }}<span>Copy</span></button>
+  </div>
+</li>

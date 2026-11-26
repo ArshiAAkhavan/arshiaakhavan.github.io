@@ -1,0 +1,27 @@
+{{- $a := .author -}}
+<section id="{{ .id }}" class="sec sec-about">
+  {{ partial "section-head.html" (dict "id" .id "title" .block.Title) }}
+  <div class="prose">{{ $a.Content }}</div>
+  <div class="about-grid">
+    {{- with $a.Params.interests }}
+    <div>
+      <h3 class="sub">Interests</h3>
+      <ul class="chips">{{ range . }}<li class="chip label">{{ . }}</li>{{ end }}</ul>
+    </div>
+    {{- end }}
+    {{- with $a.Params.education.courses }}
+    <div>
+      <h3 class="sub">Education</h3>
+      <ul class="edu">
+        {{- range . }}
+        <li>
+          <span class="edu-course">{{ .course }}</span>
+          <span class="edu-inst">{{ .institution }}</span>
+          {{- with .year }}<span class="edu-year label">{{ . }}</span>{{ end }}
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </div>
+</section>

@@ -1,0 +1,30 @@
+{{- $home := "/" | relURL -}}
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="{{ $home }}">{{ site.Title }}</a>
+    <nav class="menu" id="site-menu" aria-label="Sections">
+      {{- range site.Menus.main }}
+        {{- if hasPrefix .URL "#" }}
+          {{- /* A section of the one-page homepage. */}}
+          {{- $url := cond $.IsHome .URL (printf "%s%s" $home .URL) }}
+          <a href="{{ $url }}" data-section="{{ strings.TrimPrefix "#" .URL }}">{{ .Name }}</a>
+        {{- else }}
+          {{- /* A separate page, e.g. /blog/. */}}
+          {{- $url := .URL | relURL }}
+          {{- $active := and (not $.IsHome) (hasPrefix $.RelPermalink $url) }}
+          <a class="page-link{{ if $active }} active{{ end }}" href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- end }}
+      {{- end }}
+    </nav>
+    <div class="topbar-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark mode">
+        <span class="when-light">{{ partial "icon.html" "moon" }}</span>
+        <span class="when-dark">{{ partial "icon.html" "sun" }}</span>
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">
+        <span class="when-closed">{{ partial "icon.html" "bars" }}</span>
+        <span class="when-open">{{ partial "icon.html" "xmark" }}</span>
+      </button>
+    </div>
+  </div>
+</header>

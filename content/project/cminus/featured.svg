@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Compiler pipeline: source through lexer, parser, semantic analyzer and code generator">
+  <rect class="box" x="50" y="20" width="68" height="28" rx="6"/><text class="t" x="84" y="38" text-anchor="middle">Lexer</text>
+  <rect class="box" x="156" y="20" width="68" height="28" rx="6"/><text class="t" x="190" y="38" text-anchor="middle">Parser</text>
+  <rect class="box" x="156" y="74" width="68" height="28" rx="6"/><text class="t" x="190" y="92" text-anchor="middle">Semantic</text>
+  <rect class="box2" x="50" y="74" width="68" height="28" rx="6"/><text class="t2" x="84" y="92" text-anchor="middle">Codegen</text>
+  <path class="ln" d="M37 34h9m-5-4 5 4-5 4M119 34h33m-5-4 5 4-5 4M190 49v21m-4-5 4 5 4-5M155 88h-33m5-4-5 4 5 4M49 88h-12m5-4-5 4 5 4"/>
+  <text class="tm" x="34" y="38" text-anchor="end">src</text><text class="tm" x="34" y="92" text-anchor="end">out</text>
+  <text class="tm" x="120" y="122" text-anchor="middle">C-minus, pure Python</text>
+</svg>

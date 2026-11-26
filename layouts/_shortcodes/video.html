@@ -1,0 +1,7 @@
+{{- /* Usage: {{< video src="clip.mp4" caption="Optional caption" >}} (file in the post's folder). */ -}}
+{{- $src := .Get "src" -}}
+{{- with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end -}}
+<figure class="video">
+  <video controls preload="metadata" playsinline src="{{ $src }}"></video>
+  {{- with .Get "caption" }}<figcaption class="label">{{ . }}</figcaption>{{ end }}
+</figure>

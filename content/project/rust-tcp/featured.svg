@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="TCP handshake states">
+  <rect class="box" x="10" y="52" width="62" height="30" rx="6"/><text class="t" x="41" y="71" text-anchor="middle">LISTEN</text>
+  <rect class="box" x="89" y="52" width="62" height="30" rx="6"/><text class="t" x="120" y="71" text-anchor="middle">SYN-RCV</text>
+  <rect class="box2" x="168" y="52" width="62" height="30" rx="6"/><text class="t2" x="199" y="71" text-anchor="middle">ESTAB</text>
+  <path class="ln" d="M72 67h13m-5-4 5 4-5 4M151 67h13m-5-4 5 4-5 4"/>
+  <text class="tm" x="78" y="45" text-anchor="middle">SYN</text><text class="tm" x="158" y="45" text-anchor="middle">ACK</text>
+  <text class="tm" x="120" y="112" text-anchor="middle">RFC 793 over TUN/TAP</text>
+</svg>

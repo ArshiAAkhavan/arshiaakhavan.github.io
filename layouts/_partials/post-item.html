@@ -1,0 +1,8 @@
+{{- /* One row in a list of blog posts. Context: the post page. */ -}}
+<li class="post-item">
+  <time class="label" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+  <div>
+    <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with .Params.summary }}<p class="post-sum">{{ . | plainify }}</p>{{ end }}
+  </div>
+</li>

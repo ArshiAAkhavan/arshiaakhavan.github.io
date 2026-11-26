@@ -1,0 +1,9 @@
+{{- $f := site.Params.footer -}}
+{{- $license := printf `<a href="%s" rel="license noopener" target="_blank">%s</a>` $f.license.url $f.license.name -}}
+{{- $text := replace $f.copyright "{year}" (now.Format "2006") | replaceRE `\{license\}` $license -}}
+<footer class="footer">
+  <div class="footer-in label">
+    <p>{{ $text | safeHTML }}</p>
+    <p>Icons by <a href="https://fontawesome.com" rel="noopener" target="_blank">Font Awesome</a>.</p>
+  </div>
+</footer>

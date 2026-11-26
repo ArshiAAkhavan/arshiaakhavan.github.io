@@ -1,0 +1,13 @@
+{{- $c := .block.Params.content -}}
+<section id="{{ .id }}" class="sec">
+  {{ partial "section-head.html" (dict "id" .id "title" .block.Title) }}
+  {{- with .block.Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <ul class="contact-list">
+    {{- with $c.email }}
+    <li>{{ partial "icon.html" "envelope" }}<a href="mailto:{{ . }}">{{ . }}</a></li>
+    {{- end }}
+    {{- range $c.contact_links }}
+    <li>{{ partial "icon.html" .icon }}<a href="{{ .link }}" target="_blank" rel="noopener me">{{ .name }}</a></li>
+    {{- end }}
+  </ul>
+</section>

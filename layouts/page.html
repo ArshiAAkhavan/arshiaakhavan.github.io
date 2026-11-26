@@ -1,0 +1,27 @@
+{{- define "main" }}
+{{- /* Blog post (the only kind of regular page that is rendered). */}}
+{{- $all := .CurrentSection.Pages.ByDate }}
+{{- $idx := -1 }}
+{{- range $i, $p := $all }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
+<main id="main" class="page">
+  <article class="article">
+    <header class="page-head">
+      <p class="crumbs label"><a href="{{ "/" | relURL }}">{{ site.Title }}</a><span aria-hidden="true">/</span><a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a></p>
+      <h1 class="page-title">{{ .Title }}</h1>
+      <p class="post-meta label">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        <span class="dot" aria-hidden="true">·</span>{{ .ReadingTime }} min read
+        {{- with .Params.tags }}<span class="dot" aria-hidden="true">·</span>{{ delimit . ", " }}{{ end }}
+      </p>
+      {{- with .Params.translated_from }}
+      <p class="translated label">Originally written in {{ . }} on my Telegram channel and translated to English.</p>
+      {{- end }}
+    </header>
+    <div class="prose article-body">{{ .Content }}</div>
+    <nav class="post-nav label" aria-label="More posts">
+      {{- if gt $idx 0 }}{{ with index $all (sub $idx 1) }}<a class="older" href="{{ .RelPermalink }}"><span>← Older</span>{{ .Title }}</a>{{ end }}{{ else }}<span></span>{{ end }}
+      {{- if and (ge $idx 0) (lt (add $idx 1) (len $all)) }}{{ with index $all (add $idx 1) }}<a class="newer" href="{{ .RelPermalink }}"><span>Newer →</span>{{ .Title }}</a>{{ end }}{{ end }}
+    </nav>
+  </article>
+</main>
+{{- end }}

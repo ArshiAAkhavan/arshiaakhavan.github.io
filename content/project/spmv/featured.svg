@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Sparse matrix times dense vector gives a vector; one matrix row produces one output entry">
+  <rect class="box" x="40" y="16" width="78" height="78" rx="3"/>
+  <path class="box2" d="M42 18h9v9h-9zM81 18h9v9h-9zM55 31h9v9h-9zM94 31h9v9h-9zM68 44h9v9h-9zM107 44h9v9h-9zM42 57h9v9h-9zM94 57h9v9h-9zM81 70h9v9h-9zM55 83h9v9h-9zM107 83h9v9h-9z"/>
+  <rect class="dash" x="37" y="41" width="84" height="15" rx="2"/>
+  <text class="t" x="132" y="59" text-anchor="middle">×</text>
+  <path class="box2" d="M147 17h11v11h-11zM147 30h11v11h-11zM147 43h11v11h-11zM147 56h11v11h-11zM147 69h11v11h-11zM147 82h11v11h-11z"/>
+  <text class="t" x="174" y="59" text-anchor="middle">=</text>
+  <path class="box" d="M191 17h11v11h-11zM191 30h11v11h-11zM191 56h11v11h-11zM191 69h11v11h-11zM191 82h11v11h-11z"/>
+  <rect class="dash" x="188" y="41" width="17" height="15" rx="2"/><rect class="box2" x="191" y="43" width="11" height="11"/>
+  <text class="tm" x="120" y="120" text-anchor="middle">y = A·x, row by row</text>
+</svg>

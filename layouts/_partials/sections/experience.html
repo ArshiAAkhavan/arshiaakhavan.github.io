@@ -1,0 +1,36 @@
+{{- $b := .block -}}
+{{- $fmt := $b.Params.date_format | default "Jan 2006" -}}
+<section id="{{ .id }}" class="sec">
+  {{ partial "section-head.html" (dict "id" .id "title" $b.Title) }}
+  {{- with $b.Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <ol class="exp-list">
+    {{- range $b.Params.experience }}
+    <li class="exp">
+      <div class="exp-logo" aria-hidden="true">
+        {{- $logo := "" }}
+        {{- with .company_logo }}{{ $logo = resources.Get (printf "media/icons/brands/%s.svg" .) }}{{ end }}
+        {{- with $logo }}<img src="{{ .RelPermalink }}" alt="" width="44" height="44" loading="lazy">
+        {{- else }}<span class="monogram">{{ substr (.company | plainify) 0 1 }}</span>{{ end }}
+      </div>
+      <div class="exp-body">
+        <h3 class="exp-title">{{ .title | markdownify }}</h3>
+        <p class="exp-org">
+          {{- with .company_url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .company | markdownify }}{{ with .company_url }}</a>{{ end -}}
+        </p>
+        <p class="exp-meta label">
+          {{- /* Show a single date when start and end format the same (e.g. "2026", not "2026 – 2026"). */}}
+          {{- $start := (time .date_start) | time.Format $fmt }}
+          {{- if .date_end }}
+            {{- $end := (time .date_end) | time.Format $fmt }}
+            {{- $start }}{{ if ne $start $end }} – {{ $end }}{{ end }}
+          {{- else }}
+            {{- $start }} – Present
+          {{- end }}
+          {{- with .location }}<span class="dot" aria-hidden="true">·</span>{{ . }}{{ end -}}
+        </p>
+        {{- with .description }}<div class="exp-desc prose" data-fold>{{ . | markdownify }}</div>{{ end }}
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</section>

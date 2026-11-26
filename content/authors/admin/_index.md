@@ -40,33 +40,35 @@ education:
       institution: Sharif University of Technology
       year: Fall 2018 - July 2024
 
-# Social/Academic Networking
-# For available icons, see: https://wowchemy.com/docs/getting-started/page-builder/#icons
-#   For an email link, use "fas" icon pack, "envelope" icon, and a link in the
-#   form "mailto:your-email@example.com" or "/#contact" for contact widget.
+# Small status badge shown under your name in the profile column (leave empty to hide).
+status: Applying to PhD programs · Fall 2027
+
+# Resumé buttons in the profile column. Paths are relative to `static/`.
+cv:
+  - name: Academic resumé
+    url: uploads/ArshiA-academic-CV.pdf
+  - name: Industrial resumé
+    url: uploads/ArshiA-industrial-CV.pdf
+
+# Social/Academic Networking, shown in the profile column.
+# `icon` is a file name in `assets/icons/` (without .svg); `name` is the label.
 social:
   - icon: envelope
-    icon_pack: fas
-    link: '/#contact'
-
-  - icon: graduation-cap
-    icon_pack: fas
+    name: Email
+    link: 'mailto:aakhavan3824@sdsu.edu'
+  - icon: google-scholar
+    name: Scholar
     link: https://scholar.google.com/citations?hl=en&user=s8YrbIQAAAAJ
   - icon: github
-    icon_pack: fab
+    name: GitHub
     link: https://github.com/ArshiAAkhavan
-  - icon: linkedin
-    icon_pack: fab
+  - icon: linkedin-in
+    name: LinkedIn
     link: https://www.linkedin.com/in/arshia-akhavan/
+  - icon: telegram
+    name: Telegram
+    link: 'https://t.me/letmemakenewone'
 
-# Link to a PDF of your resume/CV.
-# To use: copy your resume to `static/uploads/resume.pdf`, enable `ai` icons in `params.yaml`,
-# and uncomment the lines below.
-# - icon: cv
-#   icon_pack: ai
-#   link: uploads/resume.pdf
-
-# Enter email to display Gravatar (if Gravatar enabled in Config)
 email: ''
 
 # Highlight the author in author lists? (true/false)
@@ -82,8 +84,5 @@ I am interested in programming languages and verification for concurrent and dis
 I came to this from building systems. At Sotoon, a cloud provider, I tracked down a data race in our Kubernetes storage plugin that could have deleted over 70 TB of customer data, exactly the kind of bug a type system can rule out. I have implemented lock-free data structures and hazard pointers in Rust, and I maintain [shmem-bind](https://github.com/ArshiAAkhavan/shmem-bind), a Rust library whose types guarantee that shared memory is cleaned up.
 
 At SDSU I built [Yggdrasil](https://github.com/brdsdsu/Yggdrasil), a 3D scene graph library for robots that answers queries up to 121× faster than a published baseline. I am now extending it to multiple agents whose views of the world conflict, which is at heart a consistency problem.
-{{< icon name="download" pack="fas" >}} Download my {{< staticref "uploads/ArshiA-academic-CV.pdf" "newtab" >}}academic resumé.{{< /staticref >}}
-</br>
-{{< icon name="download" pack="fas" >}} Download my {{< staticref "uploads/ArshiA-industrial-CV.pdf" "newtab" >}}industrial resumé.{{< /staticref >}}
 
 

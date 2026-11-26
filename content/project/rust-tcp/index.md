@@ -1,5 +1,6 @@
 ---
 title: TCP Network Stack
+featured: true
 summary: |2-
     * Implemented the TCP state machine from RFC 793 in **Rust**, on top of the Linux kernel's TUN/TAP interface.
 

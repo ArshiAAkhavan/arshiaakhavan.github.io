@@ -1,17 +1,17 @@
-# Navigation Links
-#   To link a homepage widget, specify the URL as a hash `#` followed by the filename of the
-#     desired widget in your `content/home/` folder.
-#   The weight parameter defines the order that the links will appear in.
+# Navigation links (top bar).
+# Homepage sections are linked with `#<file name>` of the section in `content/home/`.
+# Links to separate pages (like the blog) use their path, e.g. '/blog/'; they are listed after the sections.
+# The weight parameter defines the order that the links will appear in.
 
 main:
-  - name: Home
+  - name: About
     url: '#about'
     weight: 10
-  - name: Research
-    url: '#research'
-    weight: 20
   - name: Publications
     url: '#publications'
+    weight: 20
+  - name: Research
+    url: '#research'
     weight: 30
   - name: Honors
     url: '#honors'
@@ -34,9 +34,6 @@ main:
   - name: Contact
     url: '#contact'
     weight: 100
-
-# Link to a PDF of your resume/CV from the menu.
-# To enable, copy your resume/CV to `static/uploads/resume.pdf` and uncomment the lines below.
-#  - name: CV
-#    url: uploads/resume.pdf
-#    weight: 70
+  - name: Blog
+    url: '/blog/'
+    weight: 110
