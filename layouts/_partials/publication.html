@@ -14,7 +14,9 @@
     {{- end -}}
   </p>
   <p class="pub-venue">
-    <span class="vtag label{{ if not (or $p.Params.publication_short (eq $t "1") (eq $t "2")) }} vtag-alt{{ end }}">{{ $p.Params.publication_short | default (index $types $t) }}</span>
+    {{- /* One box: the short venue name (`publication_short`, e.g. "FSE '26") if set, otherwise the paper type.
+         Filled for peer-reviewed papers (conference/journal), outlined for everything else (e.g. preprints). */}}
+    <span class="vtag label{{ if not (or (eq $t "1") (eq $t "2")) }} vtag-alt{{ end }}">{{ $p.Params.publication_short | default (index $types $t) }}</span>
     <span class="label">{{ $p.Params.publication | markdownify }} · {{ $p.Date.Format "2006" }}</span>
   </p>
   <div class="pub-links label">
