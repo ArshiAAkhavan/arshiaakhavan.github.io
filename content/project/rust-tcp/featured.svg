@@ -1,8 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="TCP handshake states">
-  <rect class="box" x="10" y="52" width="62" height="30" rx="6"/><text class="t" x="41" y="71" text-anchor="middle">LISTEN</text>
-  <rect class="box" x="89" y="52" width="62" height="30" rx="6"/><text class="t" x="120" y="71" text-anchor="middle">SYN-RCV</text>
-  <rect class="box2" x="168" y="52" width="62" height="30" rx="6"/><text class="t2" x="199" y="71" text-anchor="middle">ESTAB</text>
-  <path class="ln" d="M72 67h13m-5-4 5 4-5 4M151 67h13m-5-4 5 4-5 4"/>
-  <text class="tm" x="78" y="45" text-anchor="middle">SYN</text><text class="tm" x="158" y="45" text-anchor="middle">ACK</text>
-  <text class="tm" x="120" y="112" text-anchor="middle">RFC 793 over TUN/TAP</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Simplified TCP state machine from RFC 793: CLOSED, LISTEN, SYN-RCVD, ESTABLISHED for a passive open; CLOSED, SYN-SENT, ESTABLISHED for an active open; then FIN-WAIT-1, FIN-WAIT-2, TIME-WAIT, or CLOSE-WAIT, LAST-ACK, back to CLOSED">
+  <!-- Opening: passive (top row) and active (via SYN-SENT) -->
+  <rect class="box" x="18" y="19.5" width="36" height="13" rx="3"/><text class="t xs" x="36" y="29" text-anchor="middle">CLOSED</text>
+  <rect class="box" x="66" y="19.5" width="36" height="13" rx="3"/><text class="t xs" x="84" y="29" text-anchor="middle">LISTEN</text>
+  <rect class="box" x="114" y="19.5" width="46" height="13" rx="3"/><text class="t xs" x="137" y="29" text-anchor="middle">SYN-RCVD</text>
+  <rect class="box2" x="174" y="19.5" width="58" height="13" rx="3"/><text class="t2 xs" x="203" y="29" text-anchor="middle">ESTABLISHED</text>
+  <rect class="box" x="114" y="47.5" width="46" height="13" rx="3"/><text class="t xs" x="137" y="57" text-anchor="middle">SYN-SENT</text>
+  <path class="ln" d="M55 26H64m-4-3.5 4 3.5-4 3.5M103 26H112m-4-3.5 4 3.5-4 3.5M161 26H172m-4-3.5 4 3.5-4 3.5M44 33V54H112m-4-3.5 4 3.5-4 3.5M161 54H186V35m-3.5 4 3.5-4 3.5 4"/>
+  <text class="tm xs" x="108" y="16" text-anchor="middle">SYN</text>
+  <text class="tm xs" x="167" y="16" text-anchor="middle">ACK</text>
+  <text class="tm xs" x="78" y="50" text-anchor="middle">connect</text>
+
+  <!-- Closing: active (FIN-WAIT row) and passive (CLOSE-WAIT row), both back to CLOSED -->
+  <rect class="box" x="177" y="77.5" width="52" height="13" rx="3"/><text class="t xs" x="203" y="87" text-anchor="middle">FIN-WAIT-1</text>
+  <rect class="box" x="111" y="77.5" width="52" height="13" rx="3"/><text class="t xs" x="137" y="87" text-anchor="middle">FIN-WAIT-2</text>
+  <rect class="box" x="50" y="77.5" width="48" height="13" rx="3"/><text class="t xs" x="74" y="87" text-anchor="middle">TIME-WAIT</text>
+  <rect class="box" x="177" y="105.5" width="52" height="13" rx="3"/><text class="t xs" x="203" y="115" text-anchor="middle">CLOSE-WAIT</text>
+  <rect class="box" x="117" y="105.5" width="44" height="13" rx="3"/><text class="t xs" x="139" y="115" text-anchor="middle">LAST-ACK</text>
+  <path class="ln" d="M220 33V75m-3.5-4 3.5 4 3.5-4M233 26H236V112H231m4-3.5-4 3.5 4 3.5M176 84H165m4-3.5-4 3.5 4 3.5M110 84H100m4-3.5-4 3.5 4 3.5M49 84H10M176 112H163m4-3.5-4 3.5 4 3.5M116 112H10V26H16m-4-3.5 4 3.5-4 3.5"/>
+  <text class="tm xs" x="214" y="62" text-anchor="end">close</text>
+  <text class="tm xs" x="105" y="74" text-anchor="middle">FIN</text>
+  <text class="tm xs" x="30" y="80" text-anchor="middle">2MSL</text>
 </svg>

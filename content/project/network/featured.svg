@@ -1,11 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Peer-to-peer network of seven peers arranged as a binary tree">
-  <path class="ln" d="M120 26 70 60M120 26l50 34M70 60 45 94M70 60l25 34M170 60l-25 34M170 60l25 34"/>
-  <circle class="box2" cx="120" cy="26" r="11"/><text class="t2" x="120" y="30" text-anchor="middle">1</text>
-  <circle class="box" cx="70" cy="60" r="11"/><text class="t" x="70" y="64" text-anchor="middle">2</text>
-  <circle class="box" cx="170" cy="60" r="11"/><text class="t" x="170" y="64" text-anchor="middle">3</text>
-  <circle class="box" cx="45" cy="94" r="11"/><text class="t" x="45" y="98" text-anchor="middle">4</text>
-  <circle class="box" cx="95" cy="94" r="11"/><text class="t" x="95" y="98" text-anchor="middle">5</text>
-  <circle class="box" cx="145" cy="94" r="11"/><text class="t" x="145" y="98" text-anchor="middle">6</text>
-  <circle class="box" cx="195" cy="94" r="11"/><text class="t" x="195" y="98" text-anchor="middle">7</text>
-  <text class="tm" x="120" y="122" text-anchor="middle">P2P peers in a binary tree</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="P2P network: a new node gets its parent, the node at join index (n−1)//2, from the manager with CONNECTION_REQUEST 41 and RESPONSE 42, connects to that parent with 41, and PARENT_ADVERTISE 20 travels up to the root; packets carrying type, source id, destination id and data go over TCP up the binary tree and back down to their destination">
+  <!-- Join: manager <-> new node -> parent -> ... -> root -->
+  <rect class="box" x="8" y="8" width="42" height="22" rx="5"/><text class="t xs" x="29" y="22" text-anchor="middle">manager</text>
+  <rect class="box2" x="82" y="8" width="26" height="22" rx="5"/><text class="t2 xs" x="95" y="22" text-anchor="middle">new</text>
+  <rect class="box" x="140" y="8" width="38" height="22" rx="5"/><text class="t xs" x="159" y="22" text-anchor="middle">parent</text>
+  <rect class="box" x="204" y="8" width="28" height="22" rx="5"/><text class="t xs" x="218" y="22" text-anchor="middle">root</text>
+  <path class="ln" d="M53 19h26m-4-3.5 4 3.5-4 3.5M53 19m4-3.5-4 3.5 4 3.5M111 19h26m-4-3.5 4 3.5-4 3.5M197 15.5l4 3.5-4 3.5"/>
+  <path class="dash" d="M181 19h19"/>
+  <text class="tm xs" x="66" y="14" text-anchor="middle">41/42</text>
+  <text class="tm xs" x="124" y="14" text-anchor="middle">41</text>
+  <text class="tm xs" x="191" y="14" text-anchor="middle">20</text>
+  <text class="tm xs" x="29" y="40" text-anchor="middle">:8559</text>
+  <text class="tm xs" x="159" y="40" text-anchor="middle">(n−1)//2</text>
+
+  <!-- Routing through the binary tree, and the packet itself -->
+  <rect class="box thin" x="8" y="46" width="224" height="83" rx="5"/>
+
+  <path class="ln thin" d="M38 84 52 110M94 84l14 26"/>
+  <path class="ln" d="M24 110 38 84 66 58 94 84 80 110"/>
+  <path class="ln thin" d="M32.7 100.2 31.9 95.2 27.4 97.3M52.6 74.6l.9-5-5 .6M76.5 71.8l5 .6-.9-5M85.3 93.8l.8 5 4.5-2.1"/>
+  <circle class="box" cx="66" cy="58" r="7"/>
+  <circle class="box" cx="38" cy="84" r="7"/>
+  <circle class="box" cx="94" cy="84" r="7"/>
+  <circle class="box2" cx="24" cy="110" r="7"/>
+  <circle class="box" cx="52" cy="110" r="7"/>
+  <circle class="box2" cx="80" cy="110" r="7"/>
+  <circle class="box" cx="108" cy="110" r="7"/>
+  <text class="tm xs" x="24" y="125.5" text-anchor="middle">src</text>
+  <text class="tm xs" x="80" y="125.5" text-anchor="middle">dst</text>
+
+  <text class="tm xs" x="129" y="68">Packet over TCP</text>
+  <rect class="box2" x="129" y="73" width="24" height="18" rx="2"/><text class="t2 xs" x="141" y="84.8" text-anchor="middle">type</text>
+  <rect class="box thin" x="155" y="73" width="20" height="18" rx="2"/><text class="t xs" x="165" y="84.8" text-anchor="middle">src</text>
+  <rect class="box thin" x="177" y="73" width="20" height="18" rx="2"/><text class="t xs" x="187" y="84.8" text-anchor="middle">dst</text>
+  <rect class="box thin" x="199" y="73" width="28" height="18" rx="2"/><text class="t xs" x="213" y="84.8" text-anchor="middle">data</text>
+  <path class="dash thin" d="M141 92v5"/>
+  <rect class="dash thin" x="129" y="97" width="98" height="14" rx="3"/>
+  <text class="tm xxs" x="178" y="106.5" text-anchor="middle">0·10·11·20·21·31·41·42</text>
 </svg>

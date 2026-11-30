@@ -1,7 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Bucket array pointing into one sorted lock-free list">
-  <rect class="box" x="40" y="18" width="40" height="22" rx="4"/><rect class="box" x="80" y="18" width="40" height="22" rx="4"/><rect class="box" x="120" y="18" width="40" height="22" rx="4"/><rect class="box" x="160" y="18" width="40" height="22" rx="4"/>
-  <text class="tm" x="60" y="33" text-anchor="middle">0</text><text class="tm" x="100" y="33" text-anchor="middle">1</text><text class="tm" x="140" y="33" text-anchor="middle">2</text><text class="tm" x="180" y="33" text-anchor="middle">3</text>
-  <circle class="box2" cx="30" cy="92" r="11"/><circle class="box" cx="72" cy="92" r="11"/><circle class="box2" cx="114" cy="92" r="11"/><circle class="box" cx="156" cy="92" r="11"/><circle class="box2" cx="198" cy="92" r="11"/>
-  <path class="ln" d="M41 92h20M83 92h20M125 92h20M167 92h20M60 40 32 80M100 40l12 40M140 40l-24 40M180 40l16 40"/>
-  <text class="tm" x="120" y="124" text-anchor="middle">split-ordered list</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="Split-ordered list: a bucket array T of size 4 points at dashed dummy nodes inside one lock-free list sorted by split-order key, the bit reverse of k with its top bit set (dummies: the bit reverse of the bucket number); inserting 6 finds bucket 2 empty, adds its dummy via T[0], points T[2] at it and links 6 after it, so growing the table never moves items">
+  <!-- Bucket array: shortcuts into one sorted list -->
+  <text class="tm xs" x="62" y="14" text-anchor="end">T</text>
+  <rect class="box thin" x="68" y="4" width="18" height="13" rx="2"/><text class="t xs" x="77" y="13.5" text-anchor="middle">0</text>
+  <rect class="box thin" x="86" y="4" width="18" height="13" rx="2"/><text class="t xs" x="95" y="13.5" text-anchor="middle">1</text>
+  <rect class="box thin" x="104" y="4" width="18" height="13" rx="2"/><text class="t xs" x="113" y="13.5" text-anchor="middle">2</text>
+  <rect class="box thin" x="122" y="4" width="18" height="13" rx="2"/><text class="t xs" x="131" y="13.5" text-anchor="middle">3</text>
+  <path class="ln thin" d="M77 17v5L14 32M95 17v5l39 10M113 17v5L74 32M131 17v5l63 10"/>
+
+  <!-- One lock-free list in split order; dashed = a bucket's dummy node -->
+  <rect class="dash thin" x="8" y="32" width="12" height="14" rx="2"/>
+  <rect class="box thin" x="36" y="32" width="16" height="14" rx="2"/><text class="t xs" x="44" y="42" text-anchor="middle">4</text>
+  <rect class="soft" x="68" y="32" width="12" height="14" rx="2"/><rect class="dash thin" x="68" y="32" width="12" height="14" rx="2"/>
+  <rect class="box2" x="96" y="32" width="16" height="14" rx="2"/><text class="t2 xs" x="104" y="42" text-anchor="middle">6</text>
+  <rect class="dash thin" x="128" y="32" width="12" height="14" rx="2"/>
+  <rect class="box thin" x="156" y="32" width="16" height="14" rx="2"/><text class="t xs" x="164" y="42" text-anchor="middle">5</text>
+  <rect class="dash thin" x="188" y="32" width="12" height="14" rx="2"/>
+  <rect class="box thin" x="216" y="32" width="16" height="14" rx="2"/><text class="t xs" x="224" y="42" text-anchor="middle">7</text>
+  <path class="ln thin" d="M22 39h12m-2.5-2.5 2.5 2.5-2.5 2.5M54 39h12m-2.5-2.5 2.5 2.5-2.5 2.5M82 39h12m-2.5-2.5 2.5 2.5-2.5 2.5M114 39h12m-2.5-2.5 2.5 2.5-2.5 2.5M142 39h12m-2.5-2.5 2.5 2.5-2.5 2.5M174 39h12m-2.5-2.5 2.5 2.5-2.5 2.5M202 39h12m-2.5-2.5 2.5 2.5-2.5 2.5"/>
+
+  <!-- How keys are ordered -->
+  <rect class="box thin" x="8" y="56" width="92" height="73" rx="5"/>
+  <text class="tm xs" x="13" y="66">split-order key</text>
+  <text class="t xs" x="13" y="84">key: rev(k|MSB)</text>
+  <text class="t xs" x="13" y="98">6: 1110 → 0111</text>
+  <text class="t xs" x="13" y="112">dummy: rev(b)</text>
+
+  <!-- Lazy bucket init on insert -->
+  <rect class="box thin" x="104" y="56" width="128" height="73" rx="5"/>
+  <text class="tm xs" x="109" y="66">insert(6), size 4</text>
+  <text class="t xs" x="109" y="84">6 mod 4=2: T[2] empty</text>
+  <text class="t xs" x="109" y="98">add dummy via T[0]</text>
+  <text class="t xs" x="109" y="112">T[2] → dummy, link 6</text>
 </svg>
