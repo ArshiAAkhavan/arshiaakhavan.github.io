@@ -14,7 +14,7 @@
         {{- with .Params.tags }}<span class="dot" aria-hidden="true">·</span>{{ delimit . ", " }}{{ end }}
       </p>
       {{- with .Params.translated_from }}
-      <p class="translated label">Originally written in {{ . }} on my Telegram channel and translated to English.</p>
+      <p class="translated label">For the original {{ . }} text, see my {{ with site.Params.blog.telegram_channel }}<a href="{{ . }}" target="_blank" rel="noopener">Telegram channel</a>{{ else }}Telegram channel{{ end }}.</p>
       {{- end }}
     </header>
     <div class="prose article-body">{{ .Content }}</div>

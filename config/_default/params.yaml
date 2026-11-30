@@ -13,6 +13,8 @@ footer:
 # Homepage blog section: how many recent posts to list.
 blog:
   home_count: 5
+  # Telegram channel where posts with `translated_from` were first published.
+  telegram_channel: 'https://t.me/pub_struct_ark'
 
 # Projects: mark a project as featured with `featured: true` in its front matter.
 # Featured projects are shown first; the rest sit behind a "Show all" button.

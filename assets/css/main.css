@@ -314,7 +314,7 @@ html.js .cards:not(.show-all):not(.is-filtered) .is-extra { display: none; }
 .crumbs a:hover { color: var(--accent); }
 .page-title { font-family: var(--f-head); font-size: clamp(28px, 4.5vw, 38px); line-height: 1.2; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 .post-meta { margin: 0; color: var(--muted); font-size: 14.5px; }
-.translated { margin: 4px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--text); font-size: 14px; justify-self: start; }
+.translated { margin: 0; color: var(--muted); font-size: 14px; }
 .article { display: grid; gap: 32px; min-width: 0; }
 .article-body { max-width: none; font-size: 15px; }
 .rss-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; }
