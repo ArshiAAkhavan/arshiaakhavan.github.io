@@ -1,6 +1,7 @@
 ---
 title: Yggdrasil
 featured: true
+weight: 1
 
 summary: |2-
     * Yggdrasil is a layer-first hierarchical 3D scene graph for robotic agents, designed to be efficient for both generation and consumption.

@@ -1,6 +1,7 @@
 ---
 title: shmem-bind
 featured: true
+weight: 3
 
 
 summary: |2-

@@ -1,6 +1,7 @@
 ---
 title: Hazard Pointers
 featured: true
+weight: 5
 summary: |2-
     * Implemented hazard pointers in **Rust** for safe memory reclamation in lock-free data structures.
 

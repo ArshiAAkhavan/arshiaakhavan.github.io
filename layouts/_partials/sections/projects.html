@@ -1,5 +1,6 @@
 {{- $b := .block -}}
-{{- $all := (site.GetPage "/project").Pages.ByDate.Reverse -}}
+{{- /* Hugo's default order: projects with a `weight` first (ascending), then the rest newest first. */ -}}
+{{- $all := (site.GetPage "/project").Pages -}}
 {{- $featured := where $all "Params.featured" true -}}
 {{- $rest := where $all "Params.featured" "ne" true -}}
 {{- $ordered := $featured | append $rest -}}

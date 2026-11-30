@@ -1,6 +1,7 @@
 ---
 title: CMinus Compiler
 featured: true
+weight: 4
 summary: |2-
 
     * We implemented a Compiler for CMinus Language, a simplified subset of the C language.
