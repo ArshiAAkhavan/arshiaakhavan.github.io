@@ -80,7 +80,7 @@ email: ''
 # Highlight the author in author lists? (true/false)
 highlight_name: true
 
-# With researchers at UIUC I work on [AEBench](https://github.com/AEBench/AEBench), which measures how far AI agents can be trusted to reproduce published systems results. Earlier, at Bowling Green State University, I built [LinkAnchor](https://github.com/ISE-Research/LinkAnchor) (FSE '26), an LLM agent for issue-to-commit link recovery.
+# With researchers at UIUC I work on [Cupola](https://github.com/cupola-org/cupola), which measures how far AI agents can be trusted to reproduce published systems results. Earlier, at Bowling Green State University, I built [LinkAnchor](https://github.com/ISE-Research/LinkAnchor) (FSE '26), an LLM agent for issue-to-commit link recovery.
 ---
 
 I am an M.S. student in Computer Science at San Diego State University, where I work as a research assistant with [Bryan Donyanavard](https://bryandony.github.io/). **I am applying to PhD programs for Fall 2027.**

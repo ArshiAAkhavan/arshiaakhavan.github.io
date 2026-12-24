@@ -37,17 +37,18 @@ experience:
         * Currently extending Yggdrasil to multi-agent settings where each agent contributes its own view of the world, and a global server resolves the **logical and semantic conflicts** between them.
         * Fully funded by NSF award CNS-2348349.
 
-  - title: Research Collaborator (AEBench)
+  - title: Research Collaborator (Cupola)
     company: University of Illinois Urbana-Champaign
-    company_url: 'https://github.com/AEBench/AEBench'
+    company_url: 'https://github.com/cupola-org/cupola'
     company_logo: uiuc
     location: Remote
     date_start: '2026-06-01'
     description: |2-
         With Bogdan Alexandru Stoica
 
-        * [AEBench](https://github.com/AEBench/AEBench) measures how effective AI agents are in reproducing the results of published systems artifacts, and proposes a systematic framework for evaluation and execution of AI agents on artifact evaluation.
-        * The goal is to provide Artifact Evaluation Committees with a tool to fully automate the evaluation process via use of AI agents.
+        * [Cupola](https://github.com/cupola-org/cupola) is a platform for running AI agents on the artifacts of published systems papers while observing and evaluating their behavior.
+        * It scores how well an agent reproduces a paper's results, and records the run from outside the agent (shell, eBPF and workspace monitors) so that each result can be traced back to the command that produced it and fabricated results can be caught.
+        * The goal is to give Artifact Evaluation Committees an AI assistant that automates the mechanical steps of the evaluation process under reviewer supervision.
 
   - title: Graduate Researcher (LLM Agents for Software Engineering)
     company: Bowling Green State University
